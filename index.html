@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aaron Electronics — ST. JOSEPH ESP</title>
+<title>Aaron Electronics — Experiment Mode</title>
 <style>
 :root{
   --blue:#003c71;
@@ -17,7 +17,7 @@ html,body{background:#fff}
 body{
   margin:0;
   color:var(--ink);
-  font:20px/1.55 Arial,Helvetica,sans-serif;
+  font:20px/1.55 system-ui,-apple-system,sans-serif;
 }
 main{
   max-width:1120px;
@@ -93,7 +93,7 @@ small{color:var(--muted)}
   color:var(--blue);
 }
 .logo text{font-weight:900}
-.brand .logo{width:clamp(100px,20vw,180px)}
+.brand .logo{width:clamp(76px,16vw,180px)}
 .logo-block{
   display:flex;
   flex-direction:column;
@@ -106,28 +106,40 @@ small{color:var(--muted)}
   font:700 clamp(20px,4vw,32px)/1.3 Arial,Helvetica,sans-serif;
   text-align:center;
 }
+.logo-block .brand-caption{
+  font-size:clamp(18px,3vw,28px);
+}
 .title-block{width:100%}
-.brand h1{margin:0;line-height:1.12}
-
-/* Natural proportions — no stretching and no textures. */
-.project-title{
+.brand h1{margin:0;line-height:1.2}
+.project-title,.esp{
   display:block;
   color:#000;
-  font:900 clamp(28px,9vw,88px)/1.2 Arial,Helvetica,sans-serif;
+  background:none;
+  font-family:Arial,Helvetica,sans-serif;
+  font-weight:900;
+  transform:none;
+  font-stretch:normal;
   letter-spacing:normal;
-  white-space:nowrap;
   text-align:center;
+  text-shadow:
+    -2px -2px 0 #d00000,
+     0px -2px 0 #d00000,
+     2px -2px 0 #d00000,
+    -2px  0px 0 #d00000,
+     2px  0px 0 #d00000,
+    -2px  2px 0 #d00000,
+     0px  2px 0 #d00000,
+     2px  2px 0 #d00000;
+}
+.project-title{
+  font-size:clamp(26px,8vw,72px);
+  line-height:1.2;
+  white-space:nowrap;
 }
 .esp{
-  display:block;
-  margin:12px 0 0;
-  color:#000;
-  text-align:center;
-  font:900 clamp(64px,14vw,120px)/1.15 Arial,Helvetica,sans-serif;
-}
-.project-title,.esp{
-  -webkit-text-stroke:1.5px #c82028;
-  paint-order:stroke fill;
+  font-size:clamp(34px,10vw,80px);
+  line-height:1.2;
+  margin-top:12px;
 }
 .splash{
   max-width:1120px;
@@ -138,10 +150,10 @@ small{color:var(--muted)}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:24px;
+  gap:16px;
   text-align:center;
 }
-.splash-copy{max-width:650px}
+.splash-copy{max-width:540px}
 .eyebrow{
   font-size:14px;
   letter-spacing:.18em;
@@ -214,12 +226,12 @@ summary{cursor:pointer;font-weight:700}
 
 <div id="splash" class="splash">
   <svg class="logo" viewBox="0 0 300 300"
-       role="img" aria-label="Bold blue Æ inside a black circle">
+       role="img" aria-label="Blue Æ inside a black circle">
     <circle cx="150" cy="150" r="140"
             fill="none" stroke="#000" stroke-width="8"/>
     <text x="150" y="200" text-anchor="middle"
           fill="currentColor"
-          font-family="Georgia, Times New Roman, serif"
+          font-family="system-ui, -apple-system, sans-serif"
           font-size="150" font-weight="900">Æ</text>
   </svg>
 
@@ -239,12 +251,12 @@ summary{cursor:pointer;font-weight:700}
   <header class="brand">
     <div class="logo-block">
       <svg class="logo" viewBox="0 0 300 300"
-           role="img" aria-label="Bold blue Æ inside a black circle">
+           role="img" aria-label="Blue Æ inside a black circle">
         <circle cx="150" cy="150" r="140"
                 fill="none" stroke="#000" stroke-width="8"/>
         <text x="150" y="200" text-anchor="middle"
               fill="currentColor"
-              font-family="Georgia, Times New Roman, serif"
+              font-family="system-ui, -apple-system, sans-serif"
               font-size="150" font-weight="900">Æ</text>
       </svg>
       <p class="brand-caption">Aaron (J) Electronics LTD</p>
@@ -427,9 +439,6 @@ summary{cursor:pointer;font-weight:700}
               Q366 84 384 84 H432 Q450 84 450 102
               Q450 120 432 120 H366"/>
           </g>
-          <path fill="currentColor"
-                d="M4 128 L28 160 L52 128 Z
-                   M314 42 L342 10 L359 49 Z"/>
         </svg>
       </h2>
 
