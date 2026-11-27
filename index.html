@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aaron Electronics — St. Joseph ESP</title>
+<title>Aaron Electronics — ST. JOSEPH ESP</title>
 <style>
 :root{
   --blue:#003c71;
@@ -13,16 +13,16 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+html,body{background:#fff}
 body{
   margin:0;
-  background:#fff;
   color:var(--ink);
-  font:20px/1.55 system-ui,-apple-system,sans-serif;
+  font:20px/1.55 Arial,Helvetica,sans-serif;
 }
 main{
   max-width:1120px;
   margin:auto;
-  padding:0 clamp(20px,5vw,64px) 48px;
+  padding:0 clamp(16px,5vw,64px) 48px;
 }
 section{
   padding:32px 0;
@@ -43,7 +43,7 @@ button{
   border:1px solid transparent;
   background:var(--blue);
   color:#fff;
-  font-weight:650;
+  font-weight:700;
   cursor:pointer;
   margin:6px 8px 6px 0;
 }
@@ -67,19 +67,21 @@ label{
   margin:16px 0;
   color:var(--muted);
 }
-label input{display:block;margin-top:8px}
+label input,label select{
+  display:block;
+  margin-top:8px;
+}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 small{color:var(--muted)}
 .written{
-  font:clamp(20px,2.5vw,28px)/1.65
-    ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:clamp(20px,2.5vw,28px);
+  line-height:1.65;
   color:#353c46;
 }
 .brand{
   display:flex;
   align-items:center;
   gap:clamp(18px,4vw,48px);
-  text-align:left;
   padding:48px 0 36px;
   border-bottom:1px solid var(--line);
 }
@@ -88,12 +90,16 @@ small{color:var(--muted)}
   flex-shrink:0;
 }
 .brand>div{min-width:0;flex:1}
-.brand h1{margin:0 0 16px;line-height:1.12}
+.brand h1{margin:0;line-height:1.12}
+
+/* ST. JOSEPH: heavy sans-serif, NOT serif. */
 .wood{
-  font-family:Georgia,'Times New Roman',serif;
-  font-weight:900;
-  font-size:clamp(52px,8vw,108px);
   display:block;
+  font-family:Arial,Helvetica,sans-serif;
+  font-weight:900;
+  font-synthesis:weight;
+  font-size:clamp(52px,8vw,108px);
+  line-height:1.15;
   letter-spacing:-.035em;
   background:repeating-linear-gradient(
     3deg,
@@ -107,13 +113,16 @@ small{color:var(--muted)}
   background-clip:text;
   -webkit-background-clip:text;
   color:transparent;
-  -webkit-text-stroke:1.5px #79512b;
+  -webkit-text-stroke:2px #79512b;
   paint-order:stroke fill;
 }
+
+/* Circuit pattern stays inside the ESP letters. */
 .esp{
-  font:900 clamp(88px,12vw,152px)/1.15 system-ui,sans-serif;
   display:block;
-  margin-top:8px;
+  margin-top:12px;
+  font:900 clamp(88px,12vw,152px)/1.15 Arial,Helvetica,sans-serif;
+  letter-spacing:.025em;
   background:
     repeating-linear-gradient(
       90deg,
@@ -130,7 +139,6 @@ small{color:var(--muted)}
   background-clip:text;
   -webkit-background-clip:text;
   color:transparent;
-  letter-spacing:.025em;
 }
 .splash{
   max-width:1120px;
@@ -142,22 +150,19 @@ small{color:var(--muted)}
   align-items:center;
   justify-content:center;
   gap:32px;
-  background:#fff;
   text-align:center;
 }
 .logo{
   width:clamp(120px,28vw,300px);
   height:auto;
   color:var(--blue);
-  flex-shrink:0;
 }
 .brand-caption{
   font-size:clamp(28px,5vw,56px);
-  font-weight:750;
+  font-weight:800;
   letter-spacing:-.045em;
   line-height:1.15;
   color:#000;
-  margin:0 0 24px;
 }
 .splash-copy{max-width:650px}
 .eyebrow{
@@ -165,8 +170,7 @@ small{color:var(--muted)}
   letter-spacing:.18em;
   text-transform:uppercase;
   color:var(--muted);
-  font-weight:650;
-  margin-bottom:14px;
+  font-weight:700;
 }
 #connection{
   display:inline-block;
@@ -180,7 +184,6 @@ small{color:var(--muted)}
   border-color:#0057b8!important;
 }
 #status{
-  background:#fff;
   border:1px solid var(--line);
   border-radius:10px;
   padding:24px;
@@ -197,7 +200,7 @@ details{
   padding-top:24px;
   border-top:1px solid var(--line);
 }
-summary{cursor:pointer;font-weight:600}
+summary{cursor:pointer;font-weight:700}
 .dashboard{
   display:grid;
   grid-template-columns:2fr 1fr;
@@ -222,18 +225,14 @@ summary{cursor:pointer;font-weight:600}
   display:block;
   margin-bottom:24px;
 }
-html,body,main,.page,.splash,section,header,footer,aside,.readings{
-  background-color:#fff;
-}
 @media(max-width:650px){
   .dashboard{grid-template-columns:1fr}
   .brand{flex-wrap:wrap}
   .brand>div{flex-basis:100%}
-  .wood{font-size:clamp(44px,11vw,72px)}
+  .wood{font-size:clamp(48px,11vw,76px)}
   .esp{font-size:clamp(88px,22vw,128px)}
 }
 @media(max-width:480px){
-  main{padding-left:16px;padding-right:16px}
   .brand{gap:12px}
   .splash .logo{width:180px}
 }
@@ -243,22 +242,14 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
 
 <div id="splash" class="splash">
   <svg class="logo" viewBox="0 0 300 180"
-       role="img" aria-label="AE Aaron Electronics logo">
+       role="img" aria-label="Joined Æ Aaron Electronics logo">
     <rect x="8" y="8" width="284" height="164" rx="65"
           fill="none" stroke="currentColor" stroke-width="8"/>
-    <!-- A and its shared diagonal stroke -->
-    <path
-      d="M40 140 L90 40 H115 L160 140 H130 L120 112
-         H77 L67 140 Z M85 88 H111 L98 56 Z"
-      fill="currentColor" fill-rule="evenodd"/>
-    <!-- E bars overlap the A stroke without cutting gaps -->
-    <path
-      d="M105 40 H255 V64 H116 Z
-         M123 80 H246 V103 H134 Z
-         M140 116 H255 V140 H150 Z"
-      fill="currentColor"/>
+    <text x="150" y="139" text-anchor="middle"
+          fill="currentColor"
+          font-family="Georgia, Times New Roman, serif"
+          font-size="150" font-weight="bold">Æ</text>
   </svg>
-
   <div class="splash-copy">
     <p class="eyebrow">Smart DC Supply · Experiment Mode</p>
     <p class="brand-caption">Aaron (J) Electronics LTD</p>
@@ -273,20 +264,14 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
 <main id="app" hidden>
   <header class="brand">
     <svg class="logo" viewBox="0 0 300 180"
-         role="img" aria-label="AE Aaron Electronics logo">
+         role="img" aria-label="Joined Æ Aaron Electronics logo">
       <rect x="8" y="8" width="284" height="164" rx="65"
             fill="none" stroke="currentColor" stroke-width="8"/>
-      <path
-        d="M40 140 L90 40 H115 L160 140 H130 L120 112
-           H77 L67 140 Z M85 88 H111 L98 56 Z"
-        fill="currentColor" fill-rule="evenodd"/>
-      <path
-        d="M105 40 H255 V64 H116 Z
-           M123 80 H246 V103 H134 Z
-           M140 116 H255 V140 H150 Z"
-        fill="currentColor"/>
+      <text x="150" y="139" text-anchor="middle"
+            fill="currentColor"
+            font-family="Georgia, Times New Roman, serif"
+            font-size="150" font-weight="bold">Æ</text>
     </svg>
-
     <div>
       <h1>
         <span class="wood">ST. JOSEPH</span>
@@ -322,7 +307,6 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
       This website is to control your ESP power supply.
       Tap More to go to other features.
     </p>
-
     <div class="dashboard">
       <div>
         <section>
@@ -338,7 +322,6 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
 
         <section>
           <h2>Routine</h2>
-
           <label>Time unit
             <select id="timeunit">
               <option value="60">Minutes</option>
@@ -349,19 +332,17 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
               <option value="2592000">Months (30 days)</option>
             </select>
           </label>
-
           <p class="written">
-            The current ESP32 demo accepts 1 second to 1 hour per
-            ON or OFF period. Longer periods are not supported yet.
+            The current ESP32 demo accepts 1 second to 1 hour
+            per ON or OFF period. Longer periods are not supported yet.
           </p>
-
           <label>ON duration
-            <input id="on" type="number"
-                   min="0.001" step="any" value="5">
+            <input id="on" type="number" min="0.001"
+                   step="any" value="5">
           </label>
           <label>OFF duration
-            <input id="off" type="number"
-                   min="0.001" step="any" value="5">
+            <input id="off" type="number" min="0.001"
+                   step="any" value="5">
           </label>
           <label>Cycles
             <input id="cycles" type="number"
@@ -370,7 +351,6 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
 
           <button id="save" data-command disabled>Save routine</button>
           <button id="preview" data-command disabled>Preview</button>
-
           <p id="routine" class="written">
             Preview the saved ESP32 routine before starting.
           </p>
@@ -387,13 +367,11 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
               <option>Stop</option>
             </select>
           </label>
-
           <small>
             Choosing an option does not run it.
             Use the visible buttons below.
           </small>
           <br>
-
           <button id="start" data-command disabled>Start demo</button>
           <button id="stop" class="stop"
                   data-command disabled>Stop demo</button>
@@ -404,14 +382,12 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
           <h2>ESP32 replies</h2>
           <pre id="status" aria-live="polite">No readings available.</pre>
           <button id="download">Save report</button>
-
           <details>
             <summary>Optional test messages / News</summary>
             <label>Test number (1–12 digits)
               <input id="number" value="123">
             </label>
             <button id="test" data-command disabled>Send number</button>
-
             <label>Headline text
               <input id="news" style="width:90%" maxlength="600"
                      placeholder="Type a headline yourself">
@@ -419,7 +395,6 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
             <button id="sendnews" data-command disabled>Send News</button>
             <small>No news is fetched automatically.</small>
           </details>
-
           <pre id="log"></pre>
         </section>
       </div>
@@ -452,20 +427,19 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
              role="img" aria-label="NEWS">
           <g fill="none" stroke="currentColor" stroke-width="18"
              stroke-linejoin="round" stroke-linecap="square">
-            <path
-              d="M28 145 V35 L110 120 V48
-                 M207 48 H142 V120 H207 M142 84 H196
-                 M237 48 L252 120 L284 62 L315 120 L338 26
-                 M450 48 H384 Q366 48 366 66
-                 Q366 84 384 84 H432 Q450 84 450 102
-                 Q450 120 432 120 H366"/>
+            <path d="
+              M28 145 V35 L110 120 V48
+              M207 48 H142 V120 H207 M142 84 H196
+              M237 48 L252 120 L284 62 L315 120 L338 26
+              M450 48 H384 Q366 48 366 66
+              Q366 84 384 84 H432 Q450 84 450 102
+              Q450 120 432 120 H366"/>
           </g>
           <path fill="currentColor"
                 d="M4 128 L28 160 L52 128 Z
                    M314 42 L342 10 L359 49 Z"/>
         </svg>
       </h2>
-
       <label>Today's news — area
         <select>
           <option>Local</option>
@@ -473,13 +447,11 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
           <option>International</option>
         </select>
       </label>
-
       <label>Language
         <select disabled aria-label="News language: English only">
           <option>English</option>
         </select>
       </label>
-
       <label>Length
         <select>
           <option>Short form</option>
@@ -487,11 +459,10 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
           <option>Large form</option>
         </select>
       </label>
-
       <p class="written">
         News is under development. News is English only for now.
-        These choices do not fetch news yet. Only short-form news
-        is intended for the power-supply screen.
+        These choices do not fetch news yet.
+        Only short-form news is intended for the power-supply screen.
       </p>
     </section>
   </div>
@@ -532,7 +503,8 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
     <small>
       Use Chrome on Android, Bluetooth enabled, and an HTTPS address.
       iPhone Safari is not supported by this page.
-      Disconnection stops the firmware demo; reconnecting never starts it.
+      Disconnection stops the firmware demo;
+      reconnecting never starts it.
       This is not an emergency-stop circuit.
     </small>
   </p>
@@ -576,8 +548,8 @@ const decoder=new TextDecoder();
 
 function log(text){
   $('log').textContent=(
-    $('log').textContent+
-    '\n'+new Date().toLocaleTimeString()+' '+text
+    $('log').textContent+'\n'+
+    new Date().toLocaleTimeString()+' '+text
   ).slice(-8000);
 }
 
@@ -606,7 +578,6 @@ function disconnected(){
 function receive(event){
   buffer+=decoder.decode(event.target.value,{stream:true});
   let index;
-
   while((index=buffer.indexOf('\n'))>=0){
     const line=buffer.slice(0,index).trim();
     buffer=buffer.slice(index+1);
@@ -617,18 +588,15 @@ function receive(event){
       previewed=true;
       controls();
     }
-
     if(line.startsWith('DEMO ONLY;')){
       $('status').textContent=line;
     }
-
     if(line.startsWith('ERROR:')){
       $('status').textContent=line;
       previewed=false;
       controls();
     }
   }
-
   if(buffer.length>4096)buffer='';
 }
 
@@ -636,20 +604,16 @@ async function send(command){
   if(!rx||busy){
     throw Error('Connect first, or wait for the current message.');
   }
-
   busy=true;
   controls();
   const characteristic=rx;
-
   try{
     const bytes=encoder.encode(command+'\n');
-
     for(let i=0;i<bytes.length;i+=20){
       await characteristic.writeValueWithResponse(
         bytes.slice(i,i+20)
       );
     }
-
     log('Sent: '+command);
   }finally{
     busy=false;
@@ -668,7 +632,6 @@ async function action(command){
 $('connect').onclick=async()=>{
   connecting=true;
   controls();
-
   try{
     if(!window.isSecureContext||!navigator.bluetooth){
       throw Error(
@@ -679,10 +642,8 @@ $('connect').onclick=async()=>{
     device=await navigator.bluetooth.requestDevice({
       filters:[{services:[SERVICE]}]
     });
-
     device.addEventListener(
-      'gattserverdisconnected',
-      disconnected
+      'gattserverdisconnected',disconnected
     );
 
     const server=await device.gatt.connect();
@@ -692,7 +653,6 @@ $('connect').onclick=async()=>{
     tx=await service.getCharacteristic(TX);
     tx.addEventListener('characteristicvaluechanged',receive);
     await tx.startNotifications();
-
     rx=writable;
 
     $('connection').classList.add('connected');
@@ -700,15 +660,11 @@ $('connect').onclick=async()=>{
       '● Connected: '+(device.name||'ESP32');
 
     await action('STATUS');
-
     poll=setInterval(()=>{
       if(rx&&!busy)action('STATUS');
     },3000);
   }catch(error){
-    if(device?.gatt?.connected){
-      device.gatt.disconnect();
-    }
-
+    if(device?.gatt?.connected)device.gatt.disconnect();
     disconnected();
     log('Connection: '+error.message);
   }finally{
@@ -717,9 +673,7 @@ $('connect').onclick=async()=>{
   }
 };
 
-$('disconnect').onclick=()=>{
-  device?.gatt.disconnect();
-};
+$('disconnect').onclick=()=>device?.gatt.disconnect();
 
 $('save').onclick=()=>{
   const factor=Number($('timeunit').value);
@@ -745,9 +699,7 @@ $('save').onclick=()=>{
   action('EXP:SAVE:'+ [on,off,cycles].join(','));
 };
 
-$('preview').onclick=()=>{
-  action('EXP:PREVIEW');
-};
+$('preview').onclick=()=>action('EXP:PREVIEW');
 
 $('start').onclick=()=>{
   if(
@@ -772,9 +724,7 @@ $('global-stop').onclick=()=>{
   action('STOP');
 };
 
-$('report').onclick=()=>{
-  action('EXP:REPORT');
-};
+$('report').onclick=()=>action('EXP:REPORT');
 
 ['on','off','cycles','timeunit'].forEach(id=>{
   $(id).oninput=()=>{
@@ -793,7 +743,6 @@ $('test').onclick=()=>{
 
 $('sendnews').onclick=()=>{
   const text=$('news').value;
-
   if(/^[\x20-\x7e]{1,600}$/.test(text)){
     action('NEWS:'+text);
   }else{
@@ -811,11 +760,9 @@ $('download').onclick=()=>{
 
   const url=URL.createObjectURL(blob);
   const link=document.createElement('a');
-
   link.href=url;
   link.download='experiment-demo-report.txt';
   link.click();
-
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
