@@ -80,65 +80,46 @@ small{color:var(--muted)}
 }
 .brand{
   display:flex;
+  flex-direction:column;
   align-items:center;
-  gap:clamp(18px,4vw,48px);
+  gap:24px;
+  text-align:center;
   padding:48px 0 36px;
   border-bottom:1px solid var(--line);
 }
-.brand .logo{
-  width:clamp(76px,16vw,180px);
-  flex-shrink:0;
+.logo{
+  width:clamp(120px,28vw,300px);
+  height:auto;
+  color:var(--blue);
 }
-.brand>div{min-width:0;flex:1}
+.brand .logo{width:clamp(100px,20vw,180px)}
+.logo-block{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.brand-caption{
+  margin:0;
+  color:#000;
+  font:700 clamp(20px,4vw,32px)/1.3 Arial,Helvetica,sans-serif;
+  text-align:center;
+}
+.title-block{width:100%}
 .brand h1{margin:0;line-height:1.12}
 
-/* ST. JOSEPH: heavy sans-serif, NOT serif. */
-.wood{
+/* Plain black, bold, sans-serif, nearly full-width lettering. */
+.project-title{
   display:block;
-  font-family:Arial,Helvetica,sans-serif;
-  font-weight:900;
-  font-synthesis:weight;
-  font-size:clamp(52px,8vw,108px);
-  line-height:1.15;
-  letter-spacing:-.035em;
-  background:repeating-linear-gradient(
-    3deg,
-    #79512b 0px,
-    #b58651 2px,
-    #9b6a39 4px,
-    #d0aa78 6px,
-    #8c6037 9px,
-    #ac804e 13px
-  );
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
-  -webkit-text-stroke:2px #79512b;
-  paint-order:stroke fill;
+  width:100%;
+  height:auto;
 }
-
-/* Circuit pattern stays inside the ESP letters. */
 .esp{
   display:block;
-  margin-top:12px;
-  font:900 clamp(88px,12vw,152px)/1.15 Arial,Helvetica,sans-serif;
-  letter-spacing:.025em;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 19px,
-      #70838a 20px 21px,
-      transparent 22px 39px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      #101820 0 13px,
-      #70838a 14px 15px,
-      #101820 16px 31px
-    );
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
+  margin:12px 0 0;
+  color:#000;
+  text-align:center;
+  font:900 clamp(72px,16vw,144px)/1.15 Arial,Helvetica,sans-serif;
 }
 .splash{
   max-width:1120px;
@@ -149,20 +130,8 @@ small{color:var(--muted)}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:32px;
+  gap:24px;
   text-align:center;
-}
-.logo{
-  width:clamp(120px,28vw,300px);
-  height:auto;
-  color:var(--blue);
-}
-.brand-caption{
-  font-size:clamp(28px,5vw,56px);
-  font-weight:800;
-  letter-spacing:-.045em;
-  line-height:1.15;
-  color:#000;
 }
 .splash-copy{max-width:650px}
 .eyebrow{
@@ -216,7 +185,7 @@ summary{cursor:pointer;font-weight:700}
   padding:20px 0;
   border-top:1px solid var(--line);
 }
-.news-view .brand>div{display:none}
+.news-view .title-block{display:none}
 .news-view .brand{border-bottom:0;padding-bottom:0}
 .news-wordmark{
   width:min(100%,600px);
@@ -227,13 +196,8 @@ summary{cursor:pointer;font-weight:700}
 }
 @media(max-width:650px){
   .dashboard{grid-template-columns:1fr}
-  .brand{flex-wrap:wrap}
-  .brand>div{flex-basis:100%}
-  .wood{font-size:clamp(48px,11vw,76px)}
-  .esp{font-size:clamp(88px,22vw,128px)}
 }
 @media(max-width:480px){
-  .brand{gap:12px}
   .splash .logo{width:180px}
 }
 </style>
@@ -250,9 +214,11 @@ summary{cursor:pointer;font-weight:700}
           font-family="Georgia, Times New Roman, serif"
           font-size="150" font-weight="bold">Æ</text>
   </svg>
+
+  <p class="brand-caption">Aaron (J) Electronics LTD</p>
+
   <div class="splash-copy">
     <p class="eyebrow">Smart DC Supply · Experiment Mode</p>
-    <p class="brand-caption">Aaron (J) Electronics LTD</p>
     <p class="written">
       This website is under development.<br>
       Aaron Joseph — Founder, Aaron (J) Electronics
@@ -263,18 +229,31 @@ summary{cursor:pointer;font-weight:700}
 
 <main id="app" hidden>
   <header class="brand">
-    <svg class="logo" viewBox="0 0 300 180"
-         role="img" aria-label="Joined Æ Aaron Electronics logo">
-      <rect x="8" y="8" width="284" height="164" rx="65"
-            fill="none" stroke="currentColor" stroke-width="8"/>
-      <text x="150" y="139" text-anchor="middle"
-            fill="currentColor"
-            font-family="Georgia, Times New Roman, serif"
-            font-size="150" font-weight="bold">Æ</text>
-    </svg>
-    <div>
+    <div class="logo-block">
+      <svg class="logo" viewBox="0 0 300 180"
+           role="img" aria-label="Joined Æ Aaron Electronics logo">
+        <rect x="8" y="8" width="284" height="164" rx="65"
+              fill="none" stroke="currentColor" stroke-width="8"/>
+        <text x="150" y="139" text-anchor="middle"
+              fill="currentColor"
+              font-family="Georgia, Times New Roman, serif"
+              font-size="150" font-weight="bold">Æ</text>
+      </svg>
+      <p class="brand-caption">Aaron (J) Electronics LTD</p>
+    </div>
+
+    <div class="title-block">
       <h1>
-        <span class="wood">ST. JOSEPH</span>
+        <svg class="project-title" viewBox="0 0 1000 140"
+             role="img" aria-label="ST. JOSEPH">
+          <text x="20" y="112"
+                textLength="960"
+                lengthAdjust="spacingAndGlyphs"
+                fill="#000"
+                font-family="Arial, Helvetica, sans-serif"
+                font-size="120"
+                font-weight="900">ST. JOSEPH</text>
+        </svg>
         <span class="esp">ESP</span>
       </h1>
     </div>
@@ -307,6 +286,7 @@ summary{cursor:pointer;font-weight:700}
       This website is to control your ESP power supply.
       Tap More to go to other features.
     </p>
+
     <div class="dashboard">
       <div>
         <section>
@@ -322,6 +302,7 @@ summary{cursor:pointer;font-weight:700}
 
         <section>
           <h2>Routine</h2>
+
           <label>Time unit
             <select id="timeunit">
               <option value="60">Minutes</option>
@@ -332,18 +313,22 @@ summary{cursor:pointer;font-weight:700}
               <option value="2592000">Months (30 days)</option>
             </select>
           </label>
+
           <p class="written">
             The current ESP32 demo accepts 1 second to 1 hour
             per ON or OFF period. Longer periods are not supported yet.
           </p>
+
           <label>ON duration
             <input id="on" type="number" min="0.001"
                    step="any" value="5">
           </label>
+
           <label>OFF duration
             <input id="off" type="number" min="0.001"
                    step="any" value="5">
           </label>
+
           <label>Cycles
             <input id="cycles" type="number"
                    min="1" max="100" value="3">
@@ -351,6 +336,7 @@ summary{cursor:pointer;font-weight:700}
 
           <button id="save" data-command disabled>Save routine</button>
           <button id="preview" data-command disabled>Preview</button>
+
           <p id="routine" class="written">
             Preview the saved ESP32 routine before starting.
           </p>
@@ -361,17 +347,20 @@ summary{cursor:pointer;font-weight:700}
               <option>OFF</option>
             </select>
           </label>
+
           <label>Run choice
             <select id="runchoice">
               <option>Start</option>
               <option>Stop</option>
             </select>
           </label>
+
           <small>
             Choosing an option does not run it.
             Use the visible buttons below.
           </small>
           <br>
+
           <button id="start" data-command disabled>Start demo</button>
           <button id="stop" class="stop"
                   data-command disabled>Stop demo</button>
@@ -382,12 +371,15 @@ summary{cursor:pointer;font-weight:700}
           <h2>ESP32 replies</h2>
           <pre id="status" aria-live="polite">No readings available.</pre>
           <button id="download">Save report</button>
+
           <details>
             <summary>Optional test messages / News</summary>
+
             <label>Test number (1–12 digits)
               <input id="number" value="123">
             </label>
             <button id="test" data-command disabled>Send number</button>
+
             <label>Headline text
               <input id="news" style="width:90%" maxlength="600"
                      placeholder="Type a headline yourself">
@@ -395,6 +387,7 @@ summary{cursor:pointer;font-weight:700}
             <button id="sendnews" data-command disabled>Send News</button>
             <small>No news is fetched automatically.</small>
           </details>
+
           <pre id="log"></pre>
         </section>
       </div>
@@ -440,6 +433,7 @@ summary{cursor:pointer;font-weight:700}
                    M314 42 L342 10 L359 49 Z"/>
         </svg>
       </h2>
+
       <label>Today's news — area
         <select>
           <option>Local</option>
@@ -447,11 +441,13 @@ summary{cursor:pointer;font-weight:700}
           <option>International</option>
         </select>
       </label>
+
       <label>Language
         <select disabled aria-label="News language: English only">
           <option>English</option>
         </select>
       </label>
+
       <label>Length
         <select>
           <option>Short form</option>
@@ -459,6 +455,7 @@ summary{cursor:pointer;font-weight:700}
           <option>Large form</option>
         </select>
       </label>
+
       <p class="written">
         News is under development. News is English only for now.
         These choices do not fetch news yet.
@@ -578,6 +575,7 @@ function disconnected(){
 function receive(event){
   buffer+=decoder.decode(event.target.value,{stream:true});
   let index;
+
   while((index=buffer.indexOf('\n'))>=0){
     const line=buffer.slice(0,index).trim();
     buffer=buffer.slice(index+1);
@@ -588,15 +586,18 @@ function receive(event){
       previewed=true;
       controls();
     }
+
     if(line.startsWith('DEMO ONLY;')){
       $('status').textContent=line;
     }
+
     if(line.startsWith('ERROR:')){
       $('status').textContent=line;
       previewed=false;
       controls();
     }
   }
+
   if(buffer.length>4096)buffer='';
 }
 
@@ -604,16 +605,20 @@ async function send(command){
   if(!rx||busy){
     throw Error('Connect first, or wait for the current message.');
   }
+
   busy=true;
   controls();
   const characteristic=rx;
+
   try{
     const bytes=encoder.encode(command+'\n');
+
     for(let i=0;i<bytes.length;i+=20){
       await characteristic.writeValueWithResponse(
         bytes.slice(i,i+20)
       );
     }
+
     log('Sent: '+command);
   }finally{
     busy=false;
@@ -632,6 +637,7 @@ async function action(command){
 $('connect').onclick=async()=>{
   connecting=true;
   controls();
+
   try{
     if(!window.isSecureContext||!navigator.bluetooth){
       throw Error(
@@ -642,6 +648,7 @@ $('connect').onclick=async()=>{
     device=await navigator.bluetooth.requestDevice({
       filters:[{services:[SERVICE]}]
     });
+
     device.addEventListener(
       'gattserverdisconnected',disconnected
     );
@@ -660,6 +667,7 @@ $('connect').onclick=async()=>{
       '● Connected: '+(device.name||'ESP32');
 
     await action('STATUS');
+
     poll=setInterval(()=>{
       if(rx&&!busy)action('STATUS');
     },3000);
@@ -743,6 +751,7 @@ $('test').onclick=()=>{
 
 $('sendnews').onclick=()=>{
   const text=$('news').value;
+
   if(/^[\x20-\x7e]{1,600}$/.test(text)){
     action('NEWS:'+text);
   }else{
