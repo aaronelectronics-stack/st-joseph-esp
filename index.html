@@ -92,6 +92,7 @@ small{color:var(--muted)}
   height:auto;
   color:var(--blue);
 }
+.logo text{font-weight:900}
 .brand .logo{width:clamp(100px,20vw,180px)}
 .logo-block{
   display:flex;
@@ -108,18 +109,25 @@ small{color:var(--muted)}
 .title-block{width:100%}
 .brand h1{margin:0;line-height:1.12}
 
-/* Plain black, bold, sans-serif, nearly full-width lettering. */
+/* Natural proportions — no stretching and no textures. */
 .project-title{
   display:block;
-  width:100%;
-  height:auto;
+  color:#000;
+  font:900 clamp(28px,9vw,88px)/1.2 Arial,Helvetica,sans-serif;
+  letter-spacing:normal;
+  white-space:nowrap;
+  text-align:center;
 }
 .esp{
   display:block;
   margin:12px 0 0;
   color:#000;
   text-align:center;
-  font:900 clamp(72px,16vw,144px)/1.15 Arial,Helvetica,sans-serif;
+  font:900 clamp(64px,14vw,120px)/1.15 Arial,Helvetica,sans-serif;
+}
+.project-title,.esp{
+  -webkit-text-stroke:1.5px #c82028;
+  paint-order:stroke fill;
 }
 .splash{
   max-width:1120px;
@@ -205,14 +213,14 @@ summary{cursor:pointer;font-weight:700}
 <body>
 
 <div id="splash" class="splash">
-  <svg class="logo" viewBox="0 0 300 180"
-       role="img" aria-label="Joined Æ Aaron Electronics logo">
-    <rect x="8" y="8" width="284" height="164" rx="65"
-          fill="none" stroke="currentColor" stroke-width="8"/>
-    <text x="150" y="139" text-anchor="middle"
+  <svg class="logo" viewBox="0 0 300 300"
+       role="img" aria-label="Bold blue Æ inside a black circle">
+    <circle cx="150" cy="150" r="140"
+            fill="none" stroke="#000" stroke-width="8"/>
+    <text x="150" y="200" text-anchor="middle"
           fill="currentColor"
           font-family="Georgia, Times New Roman, serif"
-          font-size="150" font-weight="bold">Æ</text>
+          font-size="150" font-weight="900">Æ</text>
   </svg>
 
   <p class="brand-caption">Aaron (J) Electronics LTD</p>
@@ -230,30 +238,21 @@ summary{cursor:pointer;font-weight:700}
 <main id="app" hidden>
   <header class="brand">
     <div class="logo-block">
-      <svg class="logo" viewBox="0 0 300 180"
-           role="img" aria-label="Joined Æ Aaron Electronics logo">
-        <rect x="8" y="8" width="284" height="164" rx="65"
-              fill="none" stroke="currentColor" stroke-width="8"/>
-        <text x="150" y="139" text-anchor="middle"
+      <svg class="logo" viewBox="0 0 300 300"
+           role="img" aria-label="Bold blue Æ inside a black circle">
+        <circle cx="150" cy="150" r="140"
+                fill="none" stroke="#000" stroke-width="8"/>
+        <text x="150" y="200" text-anchor="middle"
               fill="currentColor"
               font-family="Georgia, Times New Roman, serif"
-              font-size="150" font-weight="bold">Æ</text>
+              font-size="150" font-weight="900">Æ</text>
       </svg>
       <p class="brand-caption">Aaron (J) Electronics LTD</p>
     </div>
 
     <div class="title-block">
       <h1>
-        <svg class="project-title" viewBox="0 0 1000 140"
-             role="img" aria-label="ST. JOSEPH">
-          <text x="20" y="112"
-                textLength="960"
-                lengthAdjust="spacingAndGlyphs"
-                fill="#000"
-                font-family="Arial, Helvetica, sans-serif"
-                font-size="120"
-                font-weight="900">ST. JOSEPH</text>
-        </svg>
+        <span class="project-title">ST. JOSEPH</span>
         <span class="esp">ESP</span>
       </h1>
     </div>
