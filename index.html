@@ -14,117 +14,213 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{
-  margin:0;background:#fff;color:var(--ink);
+  margin:0;
+  background:#fff;
+  color:var(--ink);
   font:20px/1.55 system-ui,-apple-system,sans-serif;
 }
 main{
-  max-width:1120px;margin:auto;
+  max-width:1120px;
+  margin:auto;
   padding:0 clamp(20px,5vw,64px) 48px;
 }
-section{padding:32px 0;border-bottom:1px solid var(--line)}
+section{
+  padding:32px 0;
+  border-bottom:1px solid var(--line);
+}
 h1,h2,p{margin-top:0}
-h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.035em}
-button,input,select{font:inherit;border-radius:8px;padding:12px 18px}
+h2{
+  font-size:clamp(36px,5vw,64px);
+  letter-spacing:-.035em;
+}
+button,input,select{
+  font:inherit;
+  border-radius:8px;
+  padding:12px 18px;
+}
 button{
-  min-height:48px;border:1px solid transparent;
-  background:var(--blue);color:white;font-weight:650;
-  cursor:pointer;margin:6px 8px 6px 0;
+  min-height:48px;
+  border:1px solid transparent;
+  background:var(--blue);
+  color:#fff;
+  font-weight:650;
+  cursor:pointer;
+  margin:6px 8px 6px 0;
 }
 button:disabled{opacity:.45;cursor:default}
 button:not(:disabled):hover{filter:brightness(1.15)}
 button:focus-visible,input:focus-visible,select:focus-visible{
-  outline:3px solid #5398dd;outline-offset:3px;
+  outline:3px solid #5398dd;
+  outline-offset:3px;
 }
 .stop{background:#b42332}
 #start{background:#167345}
 input,select{
-  border:1px solid #cdd3db;background:white;
-  color:var(--ink);max-width:100%;
+  border:1px solid #cdd3db;
+  background:#fff;
+  color:var(--ink);
+  max-width:100%;
 }
 input{width:140px}
-label{display:block;margin:16px 0;color:var(--muted)}
+label{
+  display:block;
+  margin:16px 0;
+  color:var(--muted);
+}
 label input{display:block;margin-top:8px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 small{color:var(--muted)}
 .written{
   font:clamp(20px,2.5vw,28px)/1.65
-  ui-monospace,SFMono-Regular,Consolas,monospace;
+    ui-monospace,SFMono-Regular,Consolas,monospace;
   color:#353c46;
 }
 .brand{
-  display:flex;align-items:center;
-  gap:clamp(18px,4vw,48px);text-align:left;
-  padding:48px 0 36px;border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  gap:clamp(18px,4vw,48px);
+  text-align:left;
+  padding:48px 0 36px;
+  border-bottom:1px solid var(--line);
 }
-.brand .logo{width:clamp(76px,16vw,180px);flex-shrink:0}
+.brand .logo{
+  width:clamp(76px,16vw,180px);
+  flex-shrink:0;
+}
 .brand>div{min-width:0;flex:1}
 .brand h1{margin:0 0 16px;line-height:1.12}
 .wood{
   font-family:Georgia,'Times New Roman',serif;
-  font-weight:900;font-size:clamp(52px,8vw,108px);
+  font-weight:900;
+  font-size:clamp(52px,8vw,108px);
+  display:block;
+  letter-spacing:-.035em;
   background:repeating-linear-gradient(
-    3deg,#79512b 0px,#b58651 2px,#9b6a39 4px,
-    #d0aa78 6px,#8c6037 9px,#ac804e 13px
+    3deg,
+    #79512b 0px,
+    #b58651 2px,
+    #9b6a39 4px,
+    #d0aa78 6px,
+    #8c6037 9px,
+    #ac804e 13px
   );
-  background-clip:text;-webkit-background-clip:text;
-  color:transparent;display:block;letter-spacing:-.035em;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  -webkit-text-stroke:1.5px #79512b;
+  paint-order:stroke fill;
 }
 .esp{
   font:900 clamp(88px,12vw,152px)/1.15 system-ui,sans-serif;
-  display:block;margin-top:8px;
+  display:block;
+  margin-top:8px;
   background:
     repeating-linear-gradient(
-      90deg,transparent 0 19px,#70838a 20px 21px,
+      90deg,
+      transparent 0 19px,
+      #70838a 20px 21px,
       transparent 22px 39px
     ),
     repeating-linear-gradient(
-      0deg,#101820 0 13px,#70838a 14px 15px,
+      0deg,
+      #101820 0 13px,
+      #70838a 14px 15px,
       #101820 16px 31px
     );
-  background-clip:text;-webkit-background-clip:text;
-  color:transparent;letter-spacing:.025em;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  letter-spacing:.025em;
 }
 .splash{
-  max-width:1120px;min-height:100svh;margin:auto;
+  max-width:1120px;
+  min-height:100svh;
+  margin:auto;
   padding:48px clamp(20px,5vw,64px);
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:32px;background:white;text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:32px;
+  background:#fff;
+  text-align:center;
 }
 .logo{
-  width:clamp(120px,28vw,300px);height:auto;
-  color:var(--blue);flex-shrink:0;
+  width:clamp(120px,28vw,300px);
+  height:auto;
+  color:var(--blue);
+  flex-shrink:0;
 }
 .brand-caption{
-  font-size:clamp(28px,5vw,56px);font-weight:750;
-  letter-spacing:-.045em;line-height:1.15;
-  color:black;margin:0 0 24px;
+  font-size:clamp(28px,5vw,56px);
+  font-weight:750;
+  letter-spacing:-.045em;
+  line-height:1.15;
+  color:#000;
+  margin:0 0 24px;
 }
 .splash-copy{max-width:650px}
 .eyebrow{
-  font-size:14px;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--muted);
-  font-weight:650;margin-bottom:14px;
+  font-size:14px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:650;
+  margin-bottom:14px;
 }
 #connection{
-  display:inline-block;border:1px solid var(--line);
-  border-radius:100px;padding:7px 14px;color:var(--muted);
+  display:inline-block;
+  border:1px solid var(--line);
+  border-radius:100px;
+  padding:7px 14px;
+  color:var(--muted);
 }
-.connected{color:#0057b8!important;border-color:#0057b8!important}
+.connected{
+  color:#0057b8!important;
+  border-color:#0057b8!important;
+}
 #status{
-  background:#fff;border:1px solid var(--line);
-  border-radius:10px;padding:24px;line-height:1.8;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:24px;
+  line-height:1.8;
 }
-#log{font-size:15px;color:var(--muted);max-height:220px;overflow:auto}
-details{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+#log{
+  font-size:15px;
+  color:var(--muted);
+  max-height:220px;
+  overflow:auto;
+}
+details{
+  margin-top:24px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+}
 summary{cursor:pointer;font-weight:600}
-.dashboard{display:grid;grid-template-columns:2fr 1fr;gap:24px}
-.readings{padding:20px;border:1px solid var(--line);border-radius:8px}
-.page-footer{margin-top:32px;padding:20px 0;border-top:1px solid var(--line)}
+.dashboard{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:24px;
+}
+.readings{
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+.page-footer{
+  margin-top:32px;
+  padding:20px 0;
+  border-top:1px solid var(--line);
+}
 .news-view .brand>div{display:none}
 .news-view .brand{border-bottom:0;padding-bottom:0}
 .news-wordmark{
-  width:min(100%,600px);height:auto;color:#000;
-  display:block;margin-bottom:24px;
+  width:min(100%,600px);
+  height:auto;
+  color:#000;
+  display:block;
+  margin-bottom:24px;
 }
 html,body,main,.page,.splash,section,header,footer,aside,.readings{
   background-color:#fff;
@@ -146,17 +242,23 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
 <body>
 
 <div id="splash" class="splash">
-  <svg class="logo" viewBox="0 0 300 180" role="img"
-       aria-label="AE Aaron Electronics logo">
+  <svg class="logo" viewBox="0 0 300 180"
+       role="img" aria-label="AE Aaron Electronics logo">
     <rect x="8" y="8" width="284" height="164" rx="65"
           fill="none" stroke="currentColor" stroke-width="8"/>
-    <path d="M40 140 L90 40 H115 L160 140 H130 L120 112
-             H77 L67 140 Z M85 88 H111 L98 56 Z
-             M105 40 H255 V64 H116 Z
-             M123 80 H246 V103 H134 Z
-             M140 116 H255 V140 H150 Z"
-          fill="currentColor" fill-rule="evenodd"/>
+    <!-- A and its shared diagonal stroke -->
+    <path
+      d="M40 140 L90 40 H115 L160 140 H130 L120 112
+         H77 L67 140 Z M85 88 H111 L98 56 Z"
+      fill="currentColor" fill-rule="evenodd"/>
+    <!-- E bars overlap the A stroke without cutting gaps -->
+    <path
+      d="M105 40 H255 V64 H116 Z
+         M123 80 H246 V103 H134 Z
+         M140 116 H255 V140 H150 Z"
+      fill="currentColor"/>
   </svg>
+
   <div class="splash-copy">
     <p class="eyebrow">Smart DC Supply · Experiment Mode</p>
     <p class="brand-caption">Aaron (J) Electronics LTD</p>
@@ -170,17 +272,21 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
 
 <main id="app" hidden>
   <header class="brand">
-    <svg class="logo" viewBox="0 0 300 180" role="img"
-         aria-label="AE Aaron Electronics logo">
+    <svg class="logo" viewBox="0 0 300 180"
+         role="img" aria-label="AE Aaron Electronics logo">
       <rect x="8" y="8" width="284" height="164" rx="65"
             fill="none" stroke="currentColor" stroke-width="8"/>
-      <path d="M40 140 L90 40 H115 L160 140 H130 L120 112
-               H77 L67 140 Z M85 88 H111 L98 56 Z
-               M105 40 H255 V64 H116 Z
-               M123 80 H246 V103 H134 Z
-               M140 116 H255 V140 H150 Z"
-            fill="currentColor" fill-rule="evenodd"/>
+      <path
+        d="M40 140 L90 40 H115 L160 140 H130 L120 112
+           H77 L67 140 Z M85 88 H111 L98 56 Z"
+        fill="currentColor" fill-rule="evenodd"/>
+      <path
+        d="M105 40 H255 V64 H116 Z
+           M123 80 H246 V103 H134 Z
+           M140 116 H255 V140 H150 Z"
+        fill="currentColor"/>
     </svg>
+
     <div>
       <h1>
         <span class="wood">ST. JOSEPH</span>
@@ -216,6 +322,7 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
       This website is to control your ESP power supply.
       Tap More to go to other features.
     </p>
+
     <div class="dashboard">
       <div>
         <section>
@@ -231,6 +338,7 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
 
         <section>
           <h2>Routine</h2>
+
           <label>Time unit
             <select id="timeunit">
               <option value="60">Minutes</option>
@@ -241,40 +349,54 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
               <option value="2592000">Months (30 days)</option>
             </select>
           </label>
+
           <p class="written">
             The current ESP32 demo accepts 1 second to 1 hour per
             ON or OFF period. Longer periods are not supported yet.
           </p>
+
           <label>ON duration
-            <input id="on" type="number" min="0.001" step="any" value="5">
+            <input id="on" type="number"
+                   min="0.001" step="any" value="5">
           </label>
           <label>OFF duration
-            <input id="off" type="number" min="0.001" step="any" value="5">
+            <input id="off" type="number"
+                   min="0.001" step="any" value="5">
           </label>
           <label>Cycles
-            <input id="cycles" type="number" min="1" max="100" value="3">
+            <input id="cycles" type="number"
+                   min="1" max="100" value="3">
           </label>
+
           <button id="save" data-command disabled>Save routine</button>
           <button id="preview" data-command disabled>Preview</button>
+
           <p id="routine" class="written">
             Preview the saved ESP32 routine before starting.
           </p>
+
           <label>Output choice
             <select id="outputchoice">
-              <option>ON</option><option>OFF</option>
+              <option>ON</option>
+              <option>OFF</option>
             </select>
           </label>
           <label>Run choice
             <select id="runchoice">
-              <option>Start</option><option>Stop</option>
+              <option>Start</option>
+              <option>Stop</option>
             </select>
           </label>
+
           <small>
             Choosing an option does not run it.
             Use the visible buttons below.
-          </small><br>
+          </small>
+          <br>
+
           <button id="start" data-command disabled>Start demo</button>
-          <button id="stop" class="stop" data-command disabled>Stop demo</button>
+          <button id="stop" class="stop"
+                  data-command disabled>Stop demo</button>
           <button id="report" data-command disabled>Get report</button>
         </section>
 
@@ -282,12 +404,14 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
           <h2>ESP32 replies</h2>
           <pre id="status" aria-live="polite">No readings available.</pre>
           <button id="download">Save report</button>
+
           <details>
             <summary>Optional test messages / News</summary>
             <label>Test number (1–12 digits)
               <input id="number" value="123">
             </label>
             <button id="test" data-command disabled>Send number</button>
+
             <label>Headline text
               <input id="news" style="width:90%" maxlength="600"
                      placeholder="Type a headline yourself">
@@ -295,6 +419,7 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
             <button id="sendnews" data-command disabled>Send News</button>
             <small>No news is fetched automatically.</small>
           </details>
+
           <pre id="log"></pre>
         </section>
       </div>
@@ -327,18 +452,20 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
              role="img" aria-label="NEWS">
           <g fill="none" stroke="currentColor" stroke-width="18"
              stroke-linejoin="round" stroke-linecap="square">
-            <path d="M28 145 V35 L110 120 V48
-                     M207 48 H142 V120 H207 M142 84 H196
-                     M237 48 L252 120 L284 62 L315 120 L338 26
-                     M450 48 H384 Q366 48 366 66
-                     Q366 84 384 84 H432 Q450 84 450 102
-                     Q450 120 432 120 H366"/>
+            <path
+              d="M28 145 V35 L110 120 V48
+                 M207 48 H142 V120 H207 M142 84 H196
+                 M237 48 L252 120 L284 62 L315 120 L338 26
+                 M450 48 H384 Q366 48 366 66
+                 Q366 84 384 84 H432 Q450 84 450 102
+                 Q450 120 432 120 H366"/>
           </g>
           <path fill="currentColor"
                 d="M4 128 L28 160 L52 128 Z
                    M314 42 L342 10 L359 49 Z"/>
         </svg>
       </h2>
+
       <label>Today's news — area
         <select>
           <option>Local</option>
@@ -346,11 +473,13 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
           <option>International</option>
         </select>
       </label>
+
       <label>Language
         <select disabled aria-label="News language: English only">
           <option>English</option>
         </select>
       </label>
+
       <label>Length
         <select>
           <option>Short form</option>
@@ -358,6 +487,7 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
           <option>Large form</option>
         </select>
       </label>
+
       <p class="written">
         News is under development. News is English only for now.
         These choices do not fetch news yet. Only short-form news
@@ -394,19 +524,23 @@ html,body,main,.page,.splash,section,header,footer,aside,.readings{
     <p>Aaron Joseph<br>Founder, Aaron (J) Electronics</p>
     <button data-page="welcome-page">Home</button>
     <button data-page="supply-page">Power supply</button>
-    <button id="global-stop" class="stop" data-command disabled>Stop demo</button>
+    <button id="global-stop" class="stop"
+            data-command disabled>Stop demo</button>
   </footer>
 
-  <p><small>
-    Use Chrome on Android, Bluetooth enabled, and an HTTPS address.
-    iPhone Safari is not supported by this page.
-    Disconnection stops the firmware demo; reconnecting never starts it.
-    This is not an emergency-stop circuit.
-  </small></p>
+  <p>
+    <small>
+      Use Chrome on Android, Bluetooth enabled, and an HTTPS address.
+      iPhone Safari is not supported by this page.
+      Disconnection stops the firmware demo; reconnecting never starts it.
+      This is not an emergency-stop circuit.
+    </small>
+  </p>
 </main>
 
 <script>
 'use strict';
+
 const SERVICE='6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e';
 const TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
@@ -420,141 +554,208 @@ $('continue').onclick=()=>{
 
 function showPage(id){
   $('app').classList.toggle('news-view',id==='news-page');
-  document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==id);
+  document.querySelectorAll('.page').forEach(page=>{
+    page.hidden=page.id!==id;
+  });
   window.scrollTo(0,0);
 }
-document.querySelectorAll('[data-page]').forEach(b=>{
-  b.onclick=()=>showPage(b.dataset.page);
+
+document.querySelectorAll('[data-page]').forEach(button=>{
+  button.onclick=()=>showPage(button.dataset.page);
 });
 
-let device,rx,tx,buffer='',busy=false,poll,previewed=false,connecting=false;
-const encoder=new TextEncoder(),decoder=new TextDecoder();
+let device,rx,tx;
+let buffer='';
+let busy=false;
+let poll;
+let previewed=false;
+let connecting=false;
+
+const encoder=new TextEncoder();
+const decoder=new TextDecoder();
 
 function log(text){
   $('log').textContent=(
-    $('log').textContent+'\n'+new Date().toLocaleTimeString()+' '+text
+    $('log').textContent+
+    '\n'+new Date().toLocaleTimeString()+' '+text
   ).slice(-8000);
 }
+
 function controls(){
   const ready=!!rx&&!busy;
-  document.querySelectorAll('[data-command]').forEach(b=>b.disabled=!ready);
+  document.querySelectorAll('[data-command]').forEach(button=>{
+    button.disabled=!ready;
+  });
   $('start').disabled=!ready||!previewed;
   $('disconnect').disabled=!device?.gatt?.connected;
   $('connect').disabled=connecting||!!rx;
 }
+
 function disconnected(){
   clearInterval(poll);
-  rx=null;tx=null;buffer='';previewed=false;
+  rx=null;
+  tx=null;
+  buffer='';
+  previewed=false;
   $('connection').classList.remove('connected');
   $('connection').textContent=
     'Disconnected — demo stops; no automatic restart';
   controls();
 }
+
 function receive(event){
   buffer+=decoder.decode(event.target.value,{stream:true});
   let index;
+
   while((index=buffer.indexOf('\n'))>=0){
     const line=buffer.slice(0,index).trim();
     buffer=buffer.slice(index+1);
     log('ESP32: '+line);
+
     if(line.startsWith('DEMO PREVIEW:')){
       $('routine').textContent=line;
       previewed=true;
       controls();
     }
+
     if(line.startsWith('DEMO ONLY;')){
       $('status').textContent=line;
     }
+
     if(line.startsWith('ERROR:')){
       $('status').textContent=line;
       previewed=false;
       controls();
     }
   }
+
   if(buffer.length>4096)buffer='';
 }
+
 async function send(command){
   if(!rx||busy){
     throw Error('Connect first, or wait for the current message.');
   }
+
   busy=true;
   controls();
   const characteristic=rx;
+
   try{
     const bytes=encoder.encode(command+'\n');
+
     for(let i=0;i<bytes.length;i+=20){
-      await characteristic.writeValueWithResponse(bytes.slice(i,i+20));
+      await characteristic.writeValueWithResponse(
+        bytes.slice(i,i+20)
+      );
     }
+
     log('Sent: '+command);
   }finally{
     busy=false;
     controls();
   }
 }
+
 async function action(command){
-  try{await send(command);}
-  catch(e){log('Error: '+e.message);}
+  try{
+    await send(command);
+  }catch(error){
+    log('Error: '+error.message);
+  }
 }
 
 $('connect').onclick=async()=>{
   connecting=true;
   controls();
+
   try{
     if(!window.isSecureContext||!navigator.bluetooth){
-      throw Error('Open this page at an HTTPS address in Chrome on Android.');
+      throw Error(
+        'Open this page at an HTTPS address in Chrome on Android.'
+      );
     }
+
     device=await navigator.bluetooth.requestDevice({
       filters:[{services:[SERVICE]}]
     });
-    device.addEventListener('gattserverdisconnected',disconnected);
+
+    device.addEventListener(
+      'gattserverdisconnected',
+      disconnected
+    );
+
     const server=await device.gatt.connect();
     const service=await server.getPrimaryService(SERVICE);
     const writable=await service.getCharacteristic(RX);
+
     tx=await service.getCharacteristic(TX);
     tx.addEventListener('characteristicvaluechanged',receive);
     await tx.startNotifications();
+
     rx=writable;
+
     $('connection').classList.add('connected');
-    $('connection').textContent='● Connected: '+(device.name||'ESP32');
+    $('connection').textContent=
+      '● Connected: '+(device.name||'ESP32');
+
     await action('STATUS');
+
     poll=setInterval(()=>{
       if(rx&&!busy)action('STATUS');
     },3000);
-  }catch(e){
-    if(device?.gatt?.connected)device.gatt.disconnect();
+  }catch(error){
+    if(device?.gatt?.connected){
+      device.gatt.disconnect();
+    }
+
     disconnected();
-    log('Connection: '+e.message);
+    log('Connection: '+error.message);
   }finally{
     connecting=false;
     controls();
   }
 };
 
-$('disconnect').onclick=()=>device?.gatt.disconnect();
+$('disconnect').onclick=()=>{
+  device?.gatt.disconnect();
+};
 
 $('save').onclick=()=>{
   const factor=Number($('timeunit').value);
   const on=Number($('on').value)*factor;
   const off=Number($('off').value)*factor;
   const cycles=Number($('cycles').value);
+
   if(
-    !Number.isInteger(on)||!Number.isInteger(off)||
+    !Number.isInteger(on)||
+    !Number.isInteger(off)||
     on<1||off<1||on>3600||off>3600||
-    !Number.isInteger(cycles)||cycles<1||cycles>100
+    !Number.isInteger(cycles)||
+    cycles<1||cycles>100
   ){
-    log('This firmware supports whole seconds from 1 to 3600 per period and 1–100 cycles.');
+    log(
+      'This firmware supports whole seconds from 1 to 3600 '+
+      'per period and 1–100 cycles.'
+    );
     return;
   }
+
   previewed=false;
   action('EXP:SAVE:'+ [on,off,cycles].join(','));
 };
 
-$('preview').onclick=()=>action('EXP:PREVIEW');
+$('preview').onclick=()=>{
+  action('EXP:PREVIEW');
+};
 
 $('start').onclick=()=>{
   if(
     previewed&&
-    confirm($('routine').textContent+'\nStart this timer demonstration?')
+    confirm(
+      $('routine').textContent+
+      '\nStart this timer demonstration?'
+    )
   ){
     previewed=false;
     action('EXP:DEMO');
@@ -565,11 +766,15 @@ $('stop').onclick=()=>{
   previewed=false;
   action('STOP');
 };
+
 $('global-stop').onclick=()=>{
   previewed=false;
   action('STOP');
 };
-$('report').onclick=()=>action('EXP:REPORT');
+
+$('report').onclick=()=>{
+  action('EXP:REPORT');
+};
 
 ['on','off','cycles','timeunit'].forEach(id=>{
   $(id).oninput=()=>{
@@ -588,6 +793,7 @@ $('test').onclick=()=>{
 
 $('sendnews').onclick=()=>{
   const text=$('news').value;
+
   if(/^[\x20-\x7e]{1,600}$/.test(text)){
     action('NEWS:'+text);
   }else{
@@ -602,11 +808,14 @@ $('download').onclick=()=>{
     $('status').textContent+'\n'+
     $('log').textContent
   ],{type:'text/plain'});
+
   const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download='experiment-demo-report.txt';
-  a.click();
+  const link=document.createElement('a');
+
+  link.href=url;
+  link.download='experiment-demo-report.txt';
+  link.click();
+
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
