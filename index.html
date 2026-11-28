@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aaron Electronics — Experiment Mode</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST. JOSEPH ESP — Aaron Electronics</title>
 <style>
 :root {
   --blue:#003c71;
@@ -13,7 +13,7 @@
 }
 * { box-sizing:border-box; }
 [hidden] { display:none!important; }
-html,body { background:#fff; }
+html,body { background:white; }
 body {
   margin:0;
   color:var(--ink);
@@ -30,25 +30,24 @@ section {
 }
 h1,h2,p { margin-top:0; }
 h2 {
-  font-size:clamp(36px,5vw,64px);
-  letter-spacing:-.035em;
+  font-size:clamp(32px,5vw,60px);
+  line-height:1.2;
 }
 button,input,select {
   font:inherit;
   border-radius:8px;
-  padding:12px 18px;
+  padding:12px 16px;
 }
 button {
   min-height:48px;
-  border:1px solid transparent;
+  border:0;
   background:var(--blue);
-  color:#fff;
+  color:white;
   font-weight:700;
   cursor:pointer;
   margin:6px 8px 6px 0;
 }
 button:disabled { opacity:.45; cursor:default; }
-button:not(:disabled):hover { filter:brightness(1.15); }
 button:focus-visible,input:focus-visible,select:focus-visible {
   outline:3px solid #5398dd;
   outline-offset:3px;
@@ -56,134 +55,136 @@ button:focus-visible,input:focus-visible,select:focus-visible {
 .stop { background:#b42332; }
 #start { background:#167345; }
 input,select {
-  border:1px solid #cdd3db;
-  background:#fff;
-  color:var(--ink);
   max-width:100%;
+  border:1px solid #cdd3db;
+  background:white;
+  color:var(--ink);
 }
-input { width:140px; }
+input { width:150px; }
 label {
   display:block;
-  margin:16px 0;
+  margin:18px 0;
   color:var(--muted);
 }
 label input,label select {
   display:block;
   margin-top:8px;
 }
-pre { white-space:pre-wrap; overflow-wrap:anywhere; }
 small { color:var(--muted); }
+pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
 .written {
   font-size:clamp(20px,2.5vw,28px);
   line-height:1.65;
   color:#353c46;
 }
-.brand {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:24px;
-  text-align:center;
-  padding:48px 0 36px;
-  border-bottom:1px solid var(--line);
-}
-.logo {
-  width:clamp(120px,28vw,300px);
-  height:auto;
-  color:var(--blue);
-}
-.logo text { font-weight:900; }
-.brand .logo { width:clamp(76px,16vw,180px); }
-.logo-block {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:12px;
-}
-.brand-caption {
-  margin:0;
-  color:#000;
-  font:700 clamp(20px,4vw,32px)/1.3 Arial,Helvetica,sans-serif;
-  text-align:center;
-}
-.logo-block .brand-caption {
-  font-size:clamp(18px,3vw,28px);
-}
-.title-block { width:100%; }
-.brand h1 { margin:0; line-height:1.2; }
-.project-title,.esp {
-  display:block;
-  color:var(--blue);
-  background:none;
-  font-family:Arial,Helvetica,sans-serif;
-  font-weight:900;
-  transform:none;
-  font-stretch:normal;
-  letter-spacing:normal;
-  text-align:center;
-  -webkit-text-fill-color:var(--blue);
-  -webkit-text-stroke:0;
-  text-shadow:none;
-}
-.project-title {
-  font-size:clamp(26px,8vw,72px);
-  line-height:1.2;
-  white-space:nowrap;
-}
-.esp {
-  font-size:clamp(34px,10vw,80px);
-  line-height:1.2;
-  margin-top:12px;
-}
+
+/* Opening screen: centred logo. */
 .splash {
-  max-width:1120px;
   min-height:100svh;
+  max-width:1120px;
   margin:auto;
-  padding:48px clamp(20px,5vw,64px);
+  padding:48px 20px;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:16px;
+  gap:18px;
   text-align:center;
+}
+.logo {
+  color:var(--blue);
+  width:180px;
+  height:auto;
+}
+.logo text { font-weight:900; }
+.brand-caption {
+  margin:0;
+  color:black;
+  font-weight:700;
+  line-height:1.35;
+}
+.splash .brand-caption {
+  font-size:clamp(22px,4vw,32px);
 }
 .splash-copy { max-width:540px; }
 .eyebrow {
   font-size:14px;
-  letter-spacing:.18em;
+  font-weight:700;
+  letter-spacing:.15em;
   text-transform:uppercase;
   color:var(--muted);
-  font-weight:700;
 }
-#connection {
-  display:inline-block;
-  border:1px solid var(--line);
-  border-radius:100px;
-  padding:7px 14px;
-  color:var(--muted);
+
+/* All other screens: title left, logo right. */
+.brand {
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  padding:36px 0;
+  border-bottom:1px solid var(--line);
 }
-.connected {
-  color:#0057b8!important;
-  border-color:#0057b8!important;
+.title-block {
+  flex:1;
+  min-width:0;
 }
-#status {
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:24px;
-  line-height:1.8;
+.brand h1 { margin:0; }
+.project-title,.esp {
+  display:block;
+  font-family:Arial,Helvetica,sans-serif;
+  font-weight:900;
+  color:var(--blue);
+  background:none;
+  -webkit-text-fill-color:var(--blue);
+  -webkit-text-stroke:0;
+  text-shadow:none;
+  transform:none;
+  letter-spacing:normal;
+  text-align:left;
+  line-height:1.2;
 }
-#log {
-  font-size:15px;
-  color:var(--muted);
-  max-height:220px;
-  overflow:auto;
+.project-title {
+  font-size:clamp(20px,5.5vw,60px);
+  white-space:nowrap;
 }
-details {
-  margin-top:24px;
-  padding-top:24px;
-  border-top:1px solid var(--line);
+.esp {
+  font-size:clamp(32px,9vw,80px);
+  margin-top:12px;
 }
-summary { cursor:pointer; font-weight:700; }
+.logo-block {
+  flex:0 0 32%;
+  max-width:180px;
+  margin-left:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  text-align:center;
+}
+.brand .logo {
+  width:100%;
+  max-width:120px;
+}
+.brand .brand-caption {
+  font-size:clamp(12px,2.5vw,18px);
+}
+.news-view .title-block { display:none; }
+.news-view .brand {
+  border-bottom:0;
+  padding-bottom:0;
+}
+.news-wordmark {
+  display:block;
+  width:min(100%,600px);
+  height:auto;
+  color:black;
+  margin-bottom:24px;
+}
 .dashboard {
   display:grid;
   grid-template-columns:2fr 1fr;
@@ -194,25 +195,41 @@ summary { cursor:pointer; font-weight:700; }
   border:1px solid var(--line);
   border-radius:8px;
 }
+#connection {
+  display:inline-block;
+  border:1px solid var(--line);
+  border-radius:100px;
+  padding:7px 14px;
+  color:var(--muted);
+}
+#connection.connected {
+  color:var(--blue);
+  border-color:var(--blue);
+}
+#status {
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:20px;
+}
+#log {
+  font-size:15px;
+  color:var(--muted);
+  max-height:220px;
+  overflow:auto;
+}
+details {
+  margin-top:24px;
+  border-top:1px solid var(--line);
+  padding-top:24px;
+}
+summary { cursor:pointer; font-weight:700; }
 .page-footer {
   margin-top:32px;
   padding:20px 0;
   border-top:1px solid var(--line);
 }
-.news-view .title-block { display:none; }
-.news-view .brand { border-bottom:0; padding-bottom:0; }
-.news-wordmark {
-  width:min(100%,600px);
-  height:auto;
-  color:#000;
-  display:block;
-  margin-bottom:24px;
-}
 @media(max-width:650px) {
   .dashboard { grid-template-columns:1fr; }
-}
-@media(max-width:480px) {
-  .splash .logo { width:180px; }
 }
 </style>
 </head>
@@ -222,45 +239,42 @@ summary { cursor:pointer; font-weight:700; }
   <svg class="logo" viewBox="0 0 300 300"
        role="img" aria-label="Blue Æ inside a black circle">
     <circle cx="150" cy="150" r="140"
-            fill="none" stroke="#000" stroke-width="8"/>
+            fill="none" stroke="black" stroke-width="8"/>
     <text x="150" y="200" text-anchor="middle"
           fill="currentColor"
           font-family="system-ui, -apple-system, sans-serif"
           font-size="150" font-weight="900">Æ</text>
   </svg>
-
   <p class="brand-caption">Aaron (J) Electronics LTD</p>
-
   <div class="splash-copy">
     <p class="eyebrow">Smart DC Supply · Experiment Mode</p>
     <p class="written">
       This website is under development.<br>
       Aaron Joseph — Founder, Aaron (J) Electronics
     </p>
-    <button id="continue" type="button">Continue →</button>
+    <button id="continue">Continue →</button>
   </div>
 </div>
 
 <main id="app" hidden>
   <header class="brand">
+    <div class="title-block">
+      <h1>
+        <span class="project-title">ST. JOSEPH</span>
+        <span class="esp">ESP</span>
+      </h1>
+    </div>
     <div class="logo-block">
       <svg class="logo" viewBox="0 0 300 300"
            role="img" aria-label="Blue Æ inside a black circle">
         <circle cx="150" cy="150" r="140"
-                fill="none" stroke="#000" stroke-width="8"/>
+                fill="none" stroke="black" stroke-width="8"/>
         <text x="150" y="200" text-anchor="middle"
               fill="currentColor"
               font-family="system-ui, -apple-system, sans-serif"
               font-size="150" font-weight="900">Æ</text>
       </svg>
       <p class="brand-caption">Aaron (J) Electronics LTD</p>
-    </div>
-
-    <div class="title-block">
-      <h1>
-        <span class="project-title">ST. JOSEPH</span>
-        <span class="esp">ESP</span>
-      </h1>
     </div>
   </header>
 
@@ -288,42 +302,37 @@ summary { cursor:pointer; font-weight:700; }
 
   <div id="supply-page" class="page" hidden>
     <p class="written">
-      This website is to control your ESP power supply.
-      Tap More to go to other features.
+      ESP power-supply dashboard. Tap More for other features.
     </p>
-
     <div class="dashboard">
       <div>
         <section>
           <strong>Timer demonstration only</strong>
           <p class="written">
-            No real output switching or voltage/current measurements.
-            Keep converters disconnected.
+            No real output switching or verified measurements.
+            Keep converters and loads disconnected.
           </p>
-          <p id="connection" role="status">Disconnected</p>
+          <p id="connection" role="status">Disconnected</p><br>
           <button id="connect">Connect ESP32</button>
           <button id="disconnect" disabled>Disconnect</button>
         </section>
 
         <section>
           <h2>Routine</h2>
-
           <label>Time unit
             <select id="timeunit">
+              <option value="1" selected>Seconds</option>
               <option value="60">Minutes</option>
               <option value="3600">Hours</option>
               <option value="86400">Days</option>
               <option value="604800">Weeks</option>
-              <option value="1" selected>Seconds</option>
               <option value="2592000">Months (30 days)</option>
             </select>
           </label>
-
           <p class="written">
-            The current ESP32 demo accepts 1 second to 1 hour
-            per ON or OFF period. Longer periods are not supported yet.
+            The current ESP32 demo supports 1 second to 1 hour
+            per ON or OFF period. Longer periods are under development.
           </p>
-
           <label>ON duration
             <input id="on" type="number" min="0.001"
                    step="any" value="5">
@@ -336,14 +345,11 @@ summary { cursor:pointer; font-weight:700; }
             <input id="cycles" type="number"
                    min="1" max="100" value="3">
           </label>
-
           <button id="save" data-command disabled>Save routine</button>
           <button id="preview" data-command disabled>Preview</button>
-
           <p id="routine" class="written">
             Preview the saved ESP32 routine before starting.
           </p>
-
           <label>Output choice
             <select id="outputchoice">
               <option>ON</option>
@@ -356,13 +362,10 @@ summary { cursor:pointer; font-weight:700; }
               <option>Stop</option>
             </select>
           </label>
-
           <small>
-            Choosing an option does not run it.
-            Use the visible buttons below.
-          </small>
-          <br>
-
+            These choices do not run commands.
+            Use the buttons below.
+          </small><br>
           <button id="start" data-command disabled>Start demo</button>
           <button id="stop" class="stop"
                   data-command disabled>Stop demo</button>
@@ -373,22 +376,19 @@ summary { cursor:pointer; font-weight:700; }
           <h2>ESP32 replies</h2>
           <pre id="status" aria-live="polite">No readings available.</pre>
           <button id="download">Save report</button>
-
           <details>
             <summary>Optional test messages / News</summary>
             <label>Test number (1–12 digits)
               <input id="number" value="123">
             </label>
             <button id="test" data-command disabled>Send number</button>
-
             <label>Headline text
-              <input id="news" style="width:90%" maxlength="600"
+              <input id="news" style="width:100%" maxlength="600"
                      placeholder="Type a headline yourself">
             </label>
             <button id="sendnews" data-command disabled>Send News</button>
             <small>No news is fetched automatically.</small>
           </details>
-
           <pre id="log"></pre>
         </section>
       </div>
@@ -431,7 +431,6 @@ summary { cursor:pointer; font-weight:700; }
           </g>
         </svg>
       </h2>
-
       <label>Today's news — area
         <select>
           <option>Local</option>
@@ -440,7 +439,7 @@ summary { cursor:pointer; font-weight:700; }
         </select>
       </label>
       <label>Language
-        <select disabled aria-label="News language: English only">
+        <select disabled>
           <option>English</option>
         </select>
       </label>
@@ -451,10 +450,9 @@ summary { cursor:pointer; font-weight:700; }
           <option>Large form</option>
         </select>
       </label>
-
       <p class="written">
-        News is under development. News is English only for now.
-        These choices do not fetch news yet.
+        News is under development. English only for now.
+        These choices do not fetch news.
         Only short-form news is intended for the power-supply screen.
       </p>
     </section>
@@ -463,16 +461,12 @@ summary { cursor:pointer; font-weight:700; }
   <div id="graph-page" class="page" hidden>
     <section>
       <h2>GRAPH</h2>
-      <div class="dashboard">
-        <div class="readings">
-          Graph unavailable — verified measurements are required.
-        </div>
-        <div>
-          <p>Highest: Unavailable</p>
-          <p>Lowest: Unavailable</p>
-          <button data-page="development-page">Settings</button>
-        </div>
+      <div class="readings">
+        Graph unavailable — verified measurements are required.
       </div>
+      <p>Highest: Unavailable</p>
+      <p>Lowest: Unavailable</p>
+      <button data-page="development-page">Settings</button>
     </section>
   </div>
 
@@ -483,7 +477,7 @@ summary { cursor:pointer; font-weight:700; }
     </section>
   </div>
 
-  <footer class="page-footer written">
+  <footer class="page-footer">
     <p>This website is under development.</p>
     <p>Aaron Joseph<br>Founder, Aaron (J) Electronics</p>
     <button data-page="welcome-page">Home</button>
@@ -491,32 +485,23 @@ summary { cursor:pointer; font-weight:700; }
     <button id="global-stop" class="stop"
             data-command disabled>Stop demo</button>
   </footer>
-
   <p>
     <small>
-      Use Chrome on Android, Bluetooth enabled, and an HTTPS address.
+      Use Chrome on Android with Bluetooth enabled and an HTTPS address.
       iPhone Safari is not supported by this page.
-      Keep this page visible during use.
-      Disconnection stops the firmware demo;
-      reconnecting never starts it.
-      This is not an emergency-stop circuit.
+      Keep the page visible during use.
+      Reconnecting never starts the demo automatically.
+      The phone Stop button is not a physical emergency stop.
     </small>
   </p>
 </main>
 
 <script>
 'use strict';
-
 const SERVICE='6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e';
 const TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
 const $=id=>document.getElementById(id);
-
-$('continue').onclick=()=>{
-  $('splash').hidden=true;
-  $('app').hidden=false;
-  showPage('welcome-page');
-};
 
 function showPage(id){
   $('app').classList.toggle('news-view',id==='news-page');
@@ -525,18 +510,20 @@ function showPage(id){
   });
   window.scrollTo(0,0);
 }
-
+$('continue').onclick=()=>{
+  $('splash').hidden=true;
+  $('app').hidden=false;
+  showPage('welcome-page');
+};
 document.querySelectorAll('[data-page]').forEach(button=>{
   button.onclick=()=>showPage(button.dataset.page);
 });
 
-let device,rx,tx;
+let device,rx,tx,poll;
 let buffer='';
 let busy=false;
-let poll;
 let previewed=false;
 let connecting=false;
-
 const encoder=new TextEncoder();
 const decoder=new TextDecoder();
 
@@ -546,7 +533,6 @@ function log(text){
     new Date().toLocaleTimeString()+' '+text
   ).slice(-8000);
 }
-
 function controls(){
   const ready=!!rx&&!busy;
   document.querySelectorAll('[data-command]').forEach(button=>{
@@ -556,7 +542,6 @@ function controls(){
   $('disconnect').disabled=!device?.gatt?.connected;
   $('connect').disabled=connecting||!!rx;
 }
-
 function disconnected(){
   clearInterval(poll);
   rx=null;
@@ -565,64 +550,52 @@ function disconnected(){
   previewed=false;
   $('connection').classList.remove('connected');
   $('connection').textContent=
-    'Disconnected — demo stops; no automatic restart';
+    'Disconnected — no automatic restart';
   controls();
 }
-
 function receive(event){
   buffer+=decoder.decode(event.target.value,{stream:true});
   let index;
-
   while((index=buffer.indexOf('\n'))>=0){
     const line=buffer.slice(0,index).trim();
     buffer=buffer.slice(index+1);
     log('ESP32: '+line);
-
     if(line.startsWith('DEMO PREVIEW:')){
       $('routine').textContent=line;
       previewed=true;
       controls();
     }
-
     if(line.startsWith('DEMO ONLY;')){
       $('status').textContent=line;
     }
-
     if(line.startsWith('ERROR:')){
       $('status').textContent=line;
       previewed=false;
       controls();
     }
   }
-
   if(buffer.length>4096)buffer='';
 }
-
 async function send(command){
   if(!rx||busy){
     throw Error('Connect first, or wait for the current message.');
   }
-
   busy=true;
   controls();
   const characteristic=rx;
-
   try{
     const bytes=encoder.encode(command+'\n');
-
     for(let i=0;i<bytes.length;i+=20){
       await characteristic.writeValueWithResponse(
         bytes.slice(i,i+20)
       );
     }
-
     log('Sent: '+command);
   }finally{
     busy=false;
     controls();
   }
 }
-
 async function action(command){
   try{
     await send(command);
@@ -630,41 +603,28 @@ async function action(command){
     log('Error: '+error.message);
   }
 }
-
 $('connect').onclick=async()=>{
   connecting=true;
   controls();
-
   try{
     if(!window.isSecureContext||!navigator.bluetooth){
-      throw Error(
-        'Open this page at an HTTPS address in Chrome on Android.'
-      );
+      throw Error('Use an HTTPS address in Chrome on Android.');
     }
-
     device=await navigator.bluetooth.requestDevice({
       filters:[{services:[SERVICE]}]
     });
-
-    device.addEventListener(
-      'gattserverdisconnected',disconnected
-    );
-
+    device.addEventListener('gattserverdisconnected',disconnected);
     const server=await device.gatt.connect();
     const service=await server.getPrimaryService(SERVICE);
     const writable=await service.getCharacteristic(RX);
-
     tx=await service.getCharacteristic(TX);
     tx.addEventListener('characteristicvaluechanged',receive);
     await tx.startNotifications();
     rx=writable;
-
     $('connection').classList.add('connected');
     $('connection').textContent=
-      '● Connected: '+(device.name||'ESP32');
-
+      'Connected: '+(device.name||'ESP32');
     await action('STATUS');
-
     poll=setInterval(()=>{
       if(rx&&!busy)action('STATUS');
     },3000);
@@ -677,7 +637,6 @@ $('connect').onclick=async()=>{
     controls();
   }
 };
-
 $('disconnect').onclick=()=>device?.gatt.disconnect();
 
 $('save').onclick=()=>{
@@ -685,50 +644,32 @@ $('save').onclick=()=>{
   const on=Number($('on').value)*factor;
   const off=Number($('off').value)*factor;
   const cycles=Number($('cycles').value);
-
   if(
-    !Number.isInteger(on)||
-    !Number.isInteger(off)||
+    !Number.isInteger(on)||!Number.isInteger(off)||
     on<1||off<1||on>3600||off>3600||
-    !Number.isInteger(cycles)||
-    cycles<1||cycles>100
+    !Number.isInteger(cycles)||cycles<1||cycles>100
   ){
-    log(
-      'This firmware supports whole seconds from 1 to 3600 '+
-      'per period and 1–100 cycles.'
-    );
+    log('Use 1–3600 whole seconds per period and 1–100 cycles.');
     return;
   }
-
   previewed=false;
   action('EXP:SAVE:'+ [on,off,cycles].join(','));
 };
-
 $('preview').onclick=()=>action('EXP:PREVIEW');
-
 $('start').onclick=()=>{
-  if(
-    previewed&&
-    confirm(
-      $('routine').textContent+
-      '\nStart this timer demonstration?'
-    )
-  ){
+  if(previewed&&confirm(
+    $('routine').textContent+'\nStart this timer demonstration?'
+  )){
     previewed=false;
     action('EXP:DEMO');
   }
 };
-
-$('stop').onclick=()=>{
+function stopDemo(){
   previewed=false;
   action('STOP');
-};
-
-$('global-stop').onclick=()=>{
-  previewed=false;
-  action('STOP');
-};
-
+}
+$('stop').onclick=stopDemo;
+$('global-stop').onclick=stopDemo;
 $('report').onclick=()=>action('EXP:REPORT');
 
 ['on','off','cycles','timeunit'].forEach(id=>{
@@ -737,7 +678,6 @@ $('report').onclick=()=>action('EXP:REPORT');
     controls();
   };
 });
-
 $('test').onclick=()=>{
   if(/^\d{1,12}$/.test($('number').value)){
     action($('number').value);
@@ -745,25 +685,20 @@ $('test').onclick=()=>{
     log('Enter 1–12 digits.');
   }
 };
-
 $('sendnews').onclick=()=>{
   const text=$('news').value;
-
   if(/^[\x20-\x7e]{1,600}$/.test(text)){
     action('NEWS:'+text);
   }else{
     log('Use 1–600 printable English characters.');
   }
 };
-
 $('download').onclick=()=>{
   const blob=new Blob([
     'Aaron Electronics — DEMO ONLY\n'+
     new Date().toISOString()+'\n'+
-    $('status').textContent+'\n'+
-    $('log').textContent
+    $('status').textContent+'\n'+$('log').textContent
   ],{type:'text/plain'});
-
   const url=URL.createObjectURL(blob);
   const link=document.createElement('a');
   link.href=url;
@@ -771,9 +706,7 @@ $('download').onclick=()=>{
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
-
 controls();
 </script>
 </body>
 </html>
-
