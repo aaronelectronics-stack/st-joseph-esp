@@ -3,247 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aaronjoseph electronic — Experiment Mode</title>
+<title>Aaron Joseph electronics — Experiment Mode</title>
 
 <style>
-:root { --blue:#003c71; --line:#e5e8ed; }
-* { box-sizing:border-box; }
-[hidden] { display:none !important; }
-
-body {
-  margin:0;
-  background:white;
-  color:#171b21;
+:root{--blue:#003c71;--line:#e5e8ed}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;background:white;color:#171b21;
   font:20px/1.55 system-ui,-apple-system,sans-serif;
 }
-
-main {
-  max-width:1120px;
-  margin:auto;
-  padding:0 16px 40px;
+main{max-width:1120px;margin:auto;padding:0 16px 40px}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+h1,h2,p{margin-top:0}
+h2{font-size:36px}
+button,input,select{font:inherit;padding:12px;border-radius:8px}
+button{
+  background:var(--blue);color:white;border:0;min-height:48px;
+  margin:6px 8px 6px 0;font-weight:700;
 }
-
-section {
-  padding:28px 0;
+button:disabled{opacity:.45}
+.stop{background:#b42332}
+#start{background:#167345}
+input,select{
+  border:1px solid #cdd3db;max-width:100%;background:white;
+}
+input{width:150px}
+label{display:block;margin:18px 0}
+label input{display:block;margin-top:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+small{color:#59616c}
+.written{font-size:20px;line-height:1.65}
+.splash{
+  min-height:100svh;padding:40px 20px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:16px;
+}
+.splash-copy{max-width:540px}
+.logo{width:180px;height:auto;color:var(--blue)}
+.logo text{font-weight:900}
+.brand-caption{font-weight:700;margin:0;line-height:1.35}
+.splash .brand-caption{font-size:26px;margin-bottom:20px}
+.eyebrow{font-size:14px;color:#59616c}
+.brand{
+  display:grid;grid-template-columns:32% minmax(0,1fr);
+  align-items:start;gap:12px;padding:32px 0;
   border-bottom:1px solid var(--line);
 }
-
-h1,h2,p { margin-top:0; }
-h2 { font-size:36px; }
-
-button,input,select {
-  font:inherit;
-  padding:12px;
-  border-radius:8px;
+.brand>div:not(.logo-block){grid-column:2;grid-row:1;min-width:0}
+.brand>.logo-block{
+  grid-column:1;grid-row:1;display:flex;flex-direction:column;
+  align-items:center;text-align:center;gap:10px;
+}
+.brand .logo{width:100%;max-width:120px}
+.brand .brand-caption{font-size:clamp(12px,2.5vw,18px)}
+.brand h1{margin:0}
+.wood,.esp{
+  display:block;color:var(--blue);background:none;
+  text-shadow:none;-webkit-text-stroke:0;
+  font-family:Arial,Helvetica,sans-serif;font-weight:900;
+  line-height:1.2;text-align:left;
+}
+.wood{font-size:clamp(32px,9vw,80px);white-space:normal}
+.esp{font-size:clamp(32px,9vw,80px);margin-top:12px}
+.dashboard{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.readings,#status{
+  border:1px solid var(--line);border-radius:8px;padding:20px;
+}
+#connection{
+  display:inline-block;border:1px solid var(--line);
+  border-radius:40px;padding:8px 14px;
+}
+.connected{color:var(--blue)}
+#log{font-size:14px;max-height:220px;overflow:auto}
+.page-footer{
+  border-top:1px solid var(--line);margin-top:32px;padding-top:20px;
+}
+.news-wordmark{
+  width:min(100%,600px);height:auto;color:black;
+  display:block;margin-bottom:24px;
+}
+.news-view .brand>div:not(.logo-block){display:none}
+.news-view .brand{border:0}
+details{margin-top:24px}
+summary{font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid #5398dd;outline-offset:3px;
+}
+@media(max-width:650px){
+  .dashboard{grid-template-columns:1fr}
 }
 
-button {
-  background:var(--blue);
-  color:white;
-  border:0;
-  min-height:48px;
-  margin:6px 8px 6px 0;
-  font-weight:700;
+/* Logo left after Continue; opening logo remains centred. */
+#app>header.brand{
+  display:grid!important;
+  grid-template-columns:32% minmax(0,1fr)!important;
+  gap:12px!important;direction:ltr!important;
+}
+#app>header.brand>.logo-block{
+  grid-column:1!important;grid-row:1!important;
+  width:100%!important;margin:0!important;
+}
+#app>header.brand>div:not(.logo-block){
+  grid-column:2!important;grid-row:1!important;min-width:0!important;
 }
 
-button:disabled { opacity:.45; }
-.stop { background:#b42332; }
-#start { background:#167345; }
-
-input,select {
-  border:1px solid #cdd3db;
-  max-width:100%;
-  background:white;
-}
-
-input { width:150px; }
-label { display:block; margin:18px 0; }
-label input { display:block; margin-top:8px; }
-
-pre {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-small { color:#59616c; }
-.written { font-size:20px; line-height:1.65; }
-
-/* Opening screen: centred logo. */
-.splash {
-  min-height:100svh;
-  padding:40px 20px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  gap:16px;
-}
-
-.splash-copy { max-width:540px; }
-.logo { width:180px; height:auto; color:var(--blue); }
-.logo text { font-weight:900; }
-
-.brand-caption {
-  font-weight:700;
-  margin:0;
-  line-height:1.35;
-}
-
-.splash .brand-caption {
-  font-size:26px;
-  margin-bottom:20px;
-}
-
-.eyebrow { font-size:14px; color:#59616c; }
-
-/* After Continue: logo LEFT, titles RIGHT. */
-.brand {
-  display:grid;
-  grid-template-columns:32% minmax(0,1fr);
-  align-items:start;
-  gap:12px;
-  padding:32px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.brand > .logo-block {
-  grid-column:1;
-  grid-row:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  text-align:center;
-  gap:10px;
-}
-
-.brand > div:not(.logo-block) {
-  grid-column:2;
-  grid-row:1;
-  min-width:0;
-}
-
-.brand .logo { width:100%; max-width:120px; }
-.brand .brand-caption { font-size:clamp(12px,2.5vw,18px); }
-.brand h1 { margin:0; }
-
-.wood,.esp {
-  display:block;
-  color:var(--blue);
-  background:none;
-  text-shadow:none;
-  -webkit-text-stroke:0;
-  font-family:Arial,Helvetica,sans-serif;
-  font-weight:900;
-  font-size:clamp(32px,9vw,80px);
-  line-height:1.2;
-  text-align:left;
-}
-
-.wood { white-space:normal; }
-.esp { margin-top:12px; }
-
-.dashboard {
-  display:grid;
-  grid-template-columns:2fr 1fr;
-  gap:24px;
-}
-
-.readings,#status {
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:20px;
-}
-
-#connection {
-  display:inline-block;
-  border:1px solid var(--line);
-  border-radius:40px;
-  padding:8px 14px;
-}
-
-.connected { color:var(--blue); }
-
-#log {
-  font-size:14px;
-  max-height:220px;
-  overflow:auto;
-}
-
-.page-footer {
-  border-top:1px solid var(--line);
-  margin-top:32px;
-  padding-top:20px;
-}
-
-.news-wordmark {
-  width:min(100%,600px);
-  height:auto;
-  color:black;
-  display:block;
-  margin-bottom:24px;
-}
-
-.news-view .brand > div:not(.logo-block) { display:none; }
-.news-view .brand { border:0; }
-
-details { margin-top:24px; }
-summary { font-weight:700; }
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline:3px solid #5398dd;
-  outline-offset:3px;
-}
-
-@media(max-width:650px) {
-  .dashboard { grid-template-columns:1fr; }
-}
-
-/* Force logo LEFT after Continue. */
-#app > header.brand {
-  display:grid !important;
-  grid-template-columns:32% minmax(0,1fr) !important;
-  gap:12px !important;
-  direction:ltr !important;
-}
-
-#app > header.brand > .logo-block {
-  grid-column:1 !important;
-  grid-row:1 !important;
-  width:100% !important;
-  margin:0 !important;
-}
-
-#app > header.brand > div:not(.logo-block) {
-  grid-column:2 !important;
-  grid-row:1 !important;
-  min-width:0 !important;
-}
-
-/* Identical letter size, including nested ESP text. */
+/* Identical letter size for both titles. */
 #app .brand .wood,
 #app .brand .esp,
-#app .brand .esp > span {
-  font-size:clamp(32px,9vw,80px) !important;
-  font-family:Arial,Helvetica,sans-serif !important;
-  font-weight:900 !important;
-  line-height:1.2 !important;
-  letter-spacing:normal !important;
-  transform:none !important;
+#app .brand .esp>span{
+  font-size:clamp(32px,9vw,80px)!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-weight:900!important;
+  line-height:1.2!important;
+  letter-spacing:normal!important;
+  transform:none!important;
 }
-
-#app .brand .wood {
-  white-space:normal !important;
-}
+#app .brand .wood{white-space:normal!important}
 </style>
 </head>
 
 <body>
 <div id="splash" class="splash">
-  <svg class="logo" viewBox="0 0 300 300"
-       role="img" aria-label="Joined Æ Aaronjoseph electronic logo">
+  <svg class="logo" viewBox="0 0 300 300" role="img"
+       aria-label="Joined Æ Aaron Joseph electronics logo">
     <circle cx="150" cy="150" r="140"
             fill="none" stroke="#000" stroke-width="8"/>
     <text x="150" y="200" text-anchor="middle"
@@ -254,10 +137,10 @@ select:focus-visible {
 
   <div class="splash-copy">
     <p class="eyebrow">Smart DC Supply · Experiment Mode</p>
-    <p class="brand-caption">Aaronjoseph electronic LTD</p>
+    <p class="brand-caption">Aaron Joseph electronics</p>
     <p class="written">
       This website is under development.<br>
-      AaronJoseph Sunny — Founder, Aaronjoseph electronic
+      Aaron Joseph Sunny — Founder, Aaron Joseph electronics
     </p>
     <button id="continue" type="button">Continue →</button>
   </div>
@@ -266,8 +149,8 @@ select:focus-visible {
 <main id="app" hidden>
   <header class="welcome brand">
     <div class="logo-block">
-      <svg class="logo" viewBox="0 0 300 300"
-           role="img" aria-label="Joined Æ Aaronjoseph electronic logo">
+      <svg class="logo" viewBox="0 0 300 300" role="img"
+           aria-label="Joined Æ Aaron Joseph electronics logo">
         <circle cx="150" cy="150" r="140"
                 fill="none" stroke="#000" stroke-width="8"/>
         <text x="150" y="200" text-anchor="middle"
@@ -275,7 +158,7 @@ select:focus-visible {
               font-family="system-ui, -apple-system, sans-serif"
               font-size="150" font-weight="bold">Æ</text>
       </svg>
-      <p class="brand-caption">Aaronjoseph electronic LTD</p>
+      <p class="brand-caption">Aaron Joseph electronics</p>
     </div>
 
     <div>
@@ -290,7 +173,7 @@ select:focus-visible {
     <section>
       <h2>WELCOME</h2>
       <p class="written">
-        This website is built and owned by Aaronjoseph electronic LTD.
+        This website is built and owned by Aaron Joseph electronics.
         This website is for the ST. JOSEPH series projects.
       </p>
       <button data-page="how-page">How to Make</button>
@@ -350,12 +233,10 @@ select:focus-visible {
             <input id="on" type="number"
                    min="0.001" step="any" value="5">
           </label>
-
           <label>OFF duration
             <input id="off" type="number"
                    min="0.001" step="any" value="5">
           </label>
-
           <label>Cycles
             <input id="cycles" type="number"
                    min="1" max="100" value="3">
@@ -363,7 +244,6 @@ select:focus-visible {
 
           <button id="save" data-command disabled>Save routine</button>
           <button id="preview" data-command disabled>Preview</button>
-
           <p id="routine" class="written">
             Preview the saved ESP32 routine before starting.
           </p>
@@ -374,7 +254,6 @@ select:focus-visible {
               <option>OFF</option>
             </select>
           </label>
-
           <label>Run choice
             <select id="runchoice">
               <option>Start</option>
@@ -401,7 +280,6 @@ select:focus-visible {
 
           <details>
             <summary>Optional test messages / News</summary>
-
             <label>Test number (1–12 digits)
               <input id="number" value="123">
             </label>
@@ -464,13 +342,11 @@ select:focus-visible {
           <option>International</option>
         </select>
       </label>
-
       <label>Language
         <select disabled aria-label="News language: English only">
           <option>English</option>
         </select>
       </label>
-
       <label>Length
         <select>
           <option>Short form</option>
@@ -512,7 +388,7 @@ select:focus-visible {
 
   <footer class="page-footer written">
     <p>This website is under development.</p>
-    <p>AaronJoseph Sunny<br>Founder, Aaronjoseph electronic</p>
+    <p>Aaron Joseph Sunny<br>Founder, Aaron Joseph electronics</p>
     <button data-page="welcome-page">Home</button>
     <button data-page="supply-page">Power supply</button>
     <button id="global-stop" class="stop" data-command disabled>
@@ -606,11 +482,9 @@ function receive(event) {
       previewed = true;
       controls();
     }
-
     if (line.startsWith('DEMO ONLY;')) {
       $('status').textContent = line;
     }
-
     if (line.startsWith('ERROR:')) {
       $('status').textContent = line;
       previewed = false;
@@ -666,7 +540,6 @@ $('connect').onclick = async () => {
     device = await navigator.bluetooth.requestDevice({
       filters:[{services:[SERVICE]}]
     });
-
     device.addEventListener('gattserverdisconnected', disconnected);
 
     const server = await device.gatt.connect();
@@ -683,7 +556,6 @@ $('connect').onclick = async () => {
       '● Connected: ' + (device.name || 'ESP32');
 
     await action('STATUS');
-
     poll = setInterval(() => {
       if (rx && !busy) action('STATUS');
     }, 3000);
@@ -737,12 +609,10 @@ $('stop').onclick = () => {
   previewed = false;
   action('STOP');
 };
-
 $('global-stop').onclick = () => {
   previewed = false;
   action('STOP');
 };
-
 $('report').onclick = () => action('EXP:REPORT');
 
 ['on', 'off', 'cycles', 'timeunit'].forEach(id => {
@@ -771,7 +641,7 @@ $('sendnews').onclick = () => {
 
 $('download').onclick = () => {
   const blob = new Blob([
-    'Aaronjoseph electronic — DEMO ONLY\n' +
+    'Aaron Joseph electronics — DEMO ONLY\n' +
     new Date().toISOString() + '\n' +
     $('status').textContent + '\n' +
     $('log').textContent
@@ -782,7 +652,6 @@ $('download').onclick = () => {
   link.href = url;
   link.download = 'experiment-demo-report.txt';
   link.click();
-
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
