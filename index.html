@@ -9,19 +9,13 @@
 :root{--blue:#003c71;--line:#e5e8ed}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{
- margin:0;background:white;color:#171b21;
- font:20px/1.55 system-ui,-apple-system,sans-serif
-}
+body{margin:0;background:white;color:#171b21;font:20px/1.55 system-ui,-apple-system,sans-serif}
 main{max-width:1120px;margin:auto;padding:0 16px 40px}
 section{padding:28px 0;border-bottom:1px solid var(--line)}
 h1,h2,p{margin-top:0}
 h2{font-size:36px}
 button,input,select{font:inherit;padding:12px;border-radius:8px}
-button{
- background:var(--blue);color:white;border:0;min-height:48px;
- margin:6px 8px 6px 0;font-weight:700
-}
+button{background:var(--blue);color:white;border:0;min-height:48px;margin:6px 8px 6px 0;font-weight:700}
 button:disabled{opacity:.45}
 .stop{background:#b42332}
 #start{background:#167345}
@@ -32,147 +26,89 @@ label input{display:block;margin-top:8px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 small{color:#59616c}
 .written{font-size:20px;line-height:1.65}
-.splash{
- min-height:100svh;padding:40px 20px;display:flex;
- flex-direction:column;align-items:center;justify-content:center;
- text-align:center;gap:16px
-}
+.splash{min-height:100svh;padding:40px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
 .splash-copy{max-width:540px}
 .logo{width:180px;height:auto;color:var(--blue)}
 .logo text{font-weight:900}
 .brand-caption{font-weight:700;margin:0;line-height:1.35}
 .splash .brand-caption{font-size:26px;margin-bottom:20px}
 .eyebrow{font-size:14px;color:#59616c}
-.brand{
- display:grid;grid-template-columns:32% minmax(0,1fr);
- align-items:start;gap:12px;padding:32px 0;
- border-bottom:1px solid var(--line)
-}
+.brand{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:start;gap:12px;padding:32px 0;border-bottom:1px solid var(--line)}
 .brand>div:not(.logo-block){grid-column:2;grid-row:1;min-width:0}
-.brand>.logo-block{
- grid-column:1;grid-row:1;display:flex;flex-direction:column;
- align-items:center;text-align:center;gap:10px
-}
+.brand>.logo-block{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .brand .logo{width:100%;max-width:120px}
 .brand .brand-caption{font-size:clamp(12px,2.5vw,18px)}
 .brand h1{margin:0}
-.wood,.esp{
- display:block;color:var(--blue);background:none;text-shadow:none;
- -webkit-text-stroke:0;font-family:Arial,Helvetica,sans-serif;
- font-weight:900;line-height:1.2;text-align:left
-}
+.wood,.esp{display:block;color:var(--blue);background:none;text-shadow:none;-webkit-text-stroke:0;font-family:Arial,Helvetica,sans-serif;font-weight:900;line-height:1.2;text-align:left}
 .wood{font-size:clamp(32px,9vw,80px);white-space:normal}
 .esp{font-size:clamp(32px,9vw,80px);margin-top:12px}
 .dashboard{display:grid;grid-template-columns:2fr 1fr;gap:24px}
-.readings,#status{
- border:1px solid var(--line);border-radius:8px;padding:20px
-}
-#connection{
- display:inline-block;border:1px solid var(--line);
- border-radius:40px;padding:8px 14px
-}
+.readings,#status{border:1px solid var(--line);border-radius:8px;padding:20px}
+#connection{display:inline-block;border:1px solid var(--line);border-radius:40px;padding:8px 14px}
 .connected{color:var(--blue)}
 #log{font-size:14px;max-height:220px;overflow:auto}
+
+/* Normal footer: it does not float or follow you. */
 .page-footer{
- position:sticky;bottom:0;background:white;z-index:5;
- box-shadow:0 -3px 14px #003c7115;border-top:1px solid var(--line);
- margin-top:32px;padding-top:20px
+ position:static;
+ background:white;
+ border-top:1px solid var(--line);
+ margin-top:32px;
+ padding-top:20px;
 }
-.news-wordmark{
- width:min(100%,600px);height:auto;color:black;
- display:block;margin-bottom:24px
-}
+
+.news-wordmark{width:min(100%,600px);height:auto;color:black;display:block;margin-bottom:24px}
 .news-view .brand>div:not(.logo-block){display:none}
 .news-view .brand{border:0}
 details{margin-top:24px}
 summary{font-weight:700}
-button:focus-visible,input:focus-visible,select:focus-visible{
- outline:3px solid #5398dd;outline-offset:3px
-}
-@media(max-width:650px){
- .dashboard{grid-template-columns:1fr}
-}
-#app>header.brand{
- display:grid!important;
- grid-template-columns:32% minmax(0,1fr)!important;
- gap:12px!important;direction:ltr!important
-}
-#app>header.brand>.logo-block{
- grid-column:1!important;grid-row:1!important;
- width:100%!important;margin:0!important
-}
-#app>header.brand>div:not(.logo-block){
- grid-column:2!important;grid-row:1!important;min-width:0!important
-}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5398dd;outline-offset:3px}
+@media(max-width:650px){.dashboard{grid-template-columns:1fr}}
+#app>header.brand{display:grid!important;grid-template-columns:32% minmax(0,1fr)!important;gap:12px!important;direction:ltr!important}
+#app>header.brand>.logo-block{grid-column:1!important;grid-row:1!important;width:100%!important;margin:0!important}
+#app>header.brand>div:not(.logo-block){grid-column:2!important;grid-row:1!important;min-width:0!important}
 #app .brand .wood,
 #app .brand .esp,
 #app .brand .esp>span{
  font-size:clamp(32px,9vw,80px)!important;
  font-family:Arial,Helvetica,sans-serif!important;
- font-weight:900!important;line-height:1.2!important;
- letter-spacing:normal!important;transform:none!important
+ font-weight:900!important;
+ line-height:1.2!important;
+ letter-spacing:normal!important;
+ transform:none!important;
 }
 #app .brand .wood{white-space:normal!important}
-button.tap-feedback{
- outline:4px solid #f0b429;outline-offset:4px;
- box-shadow:0 0 0 7px #003c7120
-}
-#headlines li{
- margin:20px 0;padding:18px;
- border:1px solid var(--line);border-radius:10px
-}
+button.tap-feedback{outline:4px solid #f0b429;outline-offset:4px;box-shadow:0 0 0 7px #003c7120}
+#headlines li{margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:10px}
 #headlines li p{margin:10px 0}
-.supply-navigation{
- display:flex;flex-direction:column;align-items:flex-start;
- gap:10px;margin:24px 0
-}
-.supply-navigation button{
- font-size:22px;min-width:160px;min-height:56px;
- padding:14px 24px;margin:0
-}
-#supply-page .readings{
- border:1px solid #dce2e9;border-radius:16px;
- padding:22px;align-self:start;min-width:0
-}
-.schematik-credit{
- color:#003c71;font-size:16px;text-align:center;
- padding:16px 0;margin:0
-}
+.supply-navigation{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:24px 0}
+.supply-navigation button{font-size:22px;min-width:160px;min-height:56px;padding:14px 24px;margin:0}
+#supply-page .readings{border:1px solid #dce2e9;border-radius:16px;padding:22px;align-self:start;min-width:0}
+.schematik-credit{color:#003c71;font-size:16px;text-align:center;padding:16px 0;margin:0}
 </style>
 </head>
 <body>
 
 <div id="splash" class="splash">
- <svg class="logo" viewBox="0 0 300 300" role="img"
-      aria-label="Joined Æ Aaron Joseph electronics logo">
-  <circle cx="150" cy="150" r="140"
-          fill="none" stroke="#000" stroke-width="8"/>
-  <text x="150" y="200" text-anchor="middle" fill="currentColor"
-        font-family="system-ui, -apple-system, sans-serif"
-        font-size="150" font-weight="bold">Æ</text>
+ <svg class="logo" viewBox="0 0 300 300" role="img" aria-label="Joined Æ Aaron Joseph electronics logo">
+  <circle cx="150" cy="150" r="140" fill="none" stroke="#000" stroke-width="8"/>
+  <text x="150" y="200" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="150" font-weight="bold">Æ</text>
  </svg>
  <div class="splash-copy">
   <p class="eyebrow">Smart DC Supply · Experiment Mode</p>
   <p class="brand-caption">Aaron Joseph electronics</p>
-  <p class="written">
-   Aaron Joseph Sunny — Founder, Aaron Joseph electronics
-  </p>
+  <p class="written">Aaron Joseph Sunny — Founder, Aaron Joseph electronics</p>
   <button id="continue" type="button">Continue →</button>
   <p class="schematik-credit">Built by Schematik</p>
  </div>
 </div>
 
 <main id="app" hidden>
-
 <header class="welcome brand">
  <div class="logo-block">
-  <svg class="logo" viewBox="0 0 300 300" role="img"
-       aria-label="Joined Æ Aaron Joseph electronics logo">
-   <circle cx="150" cy="150" r="140"
-           fill="none" stroke="#000" stroke-width="8"/>
-   <text x="150" y="200" text-anchor="middle" fill="currentColor"
-         font-family="system-ui, -apple-system, sans-serif"
-         font-size="150" font-weight="bold">Æ</text>
+  <svg class="logo" viewBox="0 0 300 300" role="img" aria-label="Joined Æ Aaron Joseph electronics logo">
+   <circle cx="150" cy="150" r="140" fill="none" stroke="#000" stroke-width="8"/>
+   <text x="150" y="200" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="150" font-weight="bold">Æ</text>
   </svg>
   <p class="brand-caption">Aaron Joseph electronics</p>
  </div>
@@ -187,10 +123,7 @@ button.tap-feedback{
 <div id="welcome-page" class="page">
  <section>
   <h2>WELCOME</h2>
-  <p class="written">
-   This website is built and owned by Aaron Joseph electronics.
-   This website is for the ST. JOSEPH series projects.
-  </p>
+  <p class="written">This website is built and owned by Aaron Joseph electronics. This website is for the ST. JOSEPH series projects.</p>
   <button data-page="how-page">How to Make</button>
   <button data-page="supply-page">Manage Your Project</button>
  </section>
@@ -199,77 +132,38 @@ button.tap-feedback{
 <div id="how-page" class="page" hidden>
  <section>
   <h2>Project guide</h2>
-  <p>
-   An ESP32 combines a colour screen, keypad, joystick and Bluetooth
-   dashboard. Repeatable timer routines demonstrate how a future smart
-   DC supply could schedule experiments.
-  </p>
-
+  <p>An ESP32 combines a colour screen, keypad, joystick and Bluetooth dashboard. Repeatable timer routines demonstrate how a future smart DC supply could schedule experiments.</p>
   <h3>What works in this version</h3>
   <ul>
    <li>Local display and controls in the firmware.</li>
    <li>Bluetooth timer routine commands, preview and reports.</li>
    <li>Website routine storage, calculator and optional online news.</li>
   </ul>
-
   <h3>What is not verified</h3>
-  <p>
-   Output switching, voltage adjustment, sensing, protection and physical
-   Stop integration. Timer demonstration—not real power control.
-   Measurements and graphs remain Unavailable.
-  </p>
-
+  <p>Output switching, voltage adjustment, sensing, protection and physical Stop integration. Timer demonstration—not real power control. Measurements and graphs remain Unavailable.</p>
   <h3>Getting started</h3>
   <ol>
-   <li>
-    Keep batteries, converters and loads disconnected.
-    Use the existing USB-powered display setup.
-   </li>
-   <li>
-    Open this HTTPS website in Chrome on Android.
-    Enable Bluetooth and keep the tab visible.
-   </li>
-   <li>
-    Connect ESP32 and check for its replies.
-    Use 5 seconds ON, 5 seconds OFF and 3 cycles.
-   </li>
-   <li>
-    Send the routine, request Preview, check the reply,
-    then deliberately Start demo.
-   </li>
-   <li>
-    Test Stop and disconnect.
-    Reconnect must never start a routine automatically.
-   </li>
+   <li>Keep batteries, converters and loads disconnected. Use the existing USB-powered display setup.</li>
+   <li>Open this HTTPS website in Chrome on Android. Enable Bluetooth and keep the tab visible.</li>
+   <li>Connect ESP32 and check for its replies. Use 5 seconds ON, 5 seconds OFF and 3 cycles.</li>
+   <li>Send the routine, request Preview, check the reply, then deliberately Start demo.</li>
+   <li>Test Stop and disconnect. Reconnect must never start a routine automatically.</li>
   </ol>
-  <p>
-   If Bluetooth is unavailable, use the screen and local controls.
-   Keep untested power hardware disconnected.
-  </p>
+  <p>If Bluetooth is unavailable, use the screen and local controls. Keep untested power hardware disconnected.</p>
  </section>
 </div>
 
 <div id="supply-page" class="page" hidden>
-
  <nav class="supply-navigation" aria-label="Dashboard features">
   <button data-page="more-page">More</button>
   <button data-page="news-page">News</button>
  </nav>
-
- <p class="written">
-  ESP power-supply dashboard — timer demonstration only.
-  Tap More to go to other features.
- </p>
-
+ <p class="written">ESP power-supply dashboard — timer demonstration only. Tap More to go to other features.</p>
  <div class="dashboard">
   <div>
-
    <section>
     <strong>Timer demonstration only</strong>
-    <p class="written">
-     No real output switching or voltage/current measurements.
-     Keep converters disconnected.
-    </p>
+    <p class="written">No real output switching or voltage/current measurements. Keep converters disconnected.</p>
     <p id="connection" role="status">Disconnected</p>
     <button id="connect">Connect ESP32</button>
     <button id="disconnect" disabled>Disconnect</button>
@@ -277,41 +171,25 @@ button.tap-feedback{
 
    <section>
     <h2>Controls</h2>
-    <label>
-     <input id="practice" type="checkbox" style="width:auto">
-     Website practice mode — no ESP32 commands
-    </label>
-    <p id="practice-status" role="status">
-     Connect to use supported ESP32 timer commands, or enable practice
-     to prepare the controls before uploading firmware.
-    </p>
+    <label><input id="practice" type="checkbox" style="width:auto"> Website practice mode — no ESP32 commands</label>
+    <p id="practice-status" role="status">Connect to use supported ESP32 timer commands, or enable practice to prepare the controls before uploading firmware.</p>
     <button id="output-on" disabled>Output ON</button>
     <button id="output-off" class="stop" disabled>Output OFF</button>
-    <p>
-     Real power switching is not supported by the current firmware.
-     These two buttons work only in practice mode.
-     A browser Stop is not a physical disconnect.
-    </p>
+    <p>Real power switching is not supported by the current firmware. These two buttons work only in practice mode. A browser Stop is not a physical disconnect.</p>
 
     <h2>Routine</h2>
-    <label>
-     Routine name
-     <input id="routine-name" maxlength="40"
-            value="My routine" style="width:100%">
+    <label>Routine name
+     <input id="routine-name" maxlength="40" value="My routine" style="width:100%">
     </label>
-    <label>
-     Saved on this phone
+    <label>Saved on this phone
      <select id="saved-routines"></select>
     </label>
     <button id="store-local">Save on phone</button>
     <button id="load-local">Load selection</button>
     <button id="delete-local">Delete selection</button>
-    <p id="local-note" role="status">
-     Phone storage does not send commands to the ESP32.
-    </p>
+    <p id="local-note" role="status">Phone storage does not send commands to the ESP32.</p>
 
-    <label>
-     Time unit
+    <label>Time unit
      <select id="timeunit">
       <option value="60">Minutes</option>
       <option value="3600">Hours</option>
@@ -321,47 +199,32 @@ button.tap-feedback{
       <option value="2592000">Months (30 days)</option>
      </select>
     </label>
-    <p class="written">
-     The current ESP32 demo accepts 1 second to 1 hour per ON or OFF
-     period. Longer periods are not supported yet.
-    </p>
-    <label>
-     ON duration
+    <p class="written">The current ESP32 demo accepts 1 second to 1 hour per ON or OFF period. Longer periods are not supported yet.</p>
+    <label>ON duration
      <input id="on" type="number" min="0.001" step="any" value="5">
     </label>
-    <label>
-     OFF duration
+    <label>OFF duration
      <input id="off" type="number" min="0.001" step="any" value="5">
     </label>
-    <label>
-     Cycles
+    <label>Cycles
      <input id="cycles" type="number" min="1" max="100" value="3">
     </label>
-
     <button id="save" data-command disabled>Send routine to ESP32</button>
     <button id="preview" data-command disabled>Preview</button>
-    <p id="routine" class="written">
-     Preview the saved ESP32 routine before starting.
-    </p>
-
-    <label>
-     Output choice
+    <p id="routine" class="written">Preview the saved ESP32 routine before starting.</p>
+    <label>Output choice
      <select id="outputchoice">
       <option>ON</option>
       <option>OFF</option>
      </select>
     </label>
-    <label>
-     Run choice
+    <label>Run choice
      <select id="runchoice">
       <option>Start</option>
       <option>Stop</option>
      </select>
     </label>
-    <small>
-     Choosing an option does not run it.
-     Use the visible buttons below.
-    </small>
+    <small>Choosing an option does not run it. Use the visible buttons below.</small>
     <br>
     <button id="start" data-command disabled>Start demo</button>
     <button id="stop" class="stop" data-command disabled>Stop demo</button>
@@ -374,25 +237,18 @@ button.tap-feedback{
     <button id="download">Save report</button>
     <details>
      <summary>Optional test messages / News</summary>
-     <label>
-      Test number (1–12 digits)
+     <label>Test number (1–12 digits)
       <input id="number" value="123">
      </label>
      <button id="test" data-command disabled>Send number</button>
-     <label>
-      Headline text
-      <input id="news" style="width:90%" maxlength="600"
-             placeholder="Separate news items with |">
+     <label>Headline text
+      <input id="news" style="width:90%" maxlength="600" placeholder="Separate news items with |">
      </label>
      <button id="sendnews" data-command disabled>Send News</button>
-     <small>
-      Manual headlines remain available. Automatic technology headlines
-      can be enabled on the News page.
-     </small>
+     <small>Manual headlines remain available. Automatic technology headlines can be enabled on the News page.</small>
     </details>
     <pre id="log"></pre>
    </section>
-
   </div>
 
   <aside class="readings">
@@ -418,37 +274,22 @@ button.tap-feedback{
 <div id="news-page" class="page" hidden>
  <section>
   <h2>
-   <svg class="news-wordmark" viewBox="0 0 480 170"
-        role="img" aria-label="NEWS">
-    <g fill="none" stroke="currentColor" stroke-width="18"
-       stroke-linejoin="round" stroke-linecap="square">
+   <svg class="news-wordmark" viewBox="0 0 480 170" role="img" aria-label="NEWS">
+    <g fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round" stroke-linecap="square">
      <path d="M28 145 V35 L110 120 V48 M207 48 H142 V120 H207 M142 84 H196 M237 48 L252 120 L284 62 L315 120 L338 26 M450 48 H384 Q366 48 366 66 Q366 84 384 84 H432 Q450 84 450 102 Q450 120 432 120 H366"/>
     </g>
    </svg>
   </h2>
-
-  <p>
-   Choose BBC general news or Hacker News technology headlines (English).
-   BBC uses the third-party rss2json service; availability and limits
-   may vary. Translation: Under development.
-  </p>
-  <label>
-   News source
+  <p>Choose BBC general news or Hacker News technology headlines (English). BBC uses the third-party rss2json service; availability and limits may vary. Translation: Under development.</p>
+  <label>News source
    <select id="news-source">
     <option value="bbc">BBC News</option>
     <option value="hn">Hacker News technology</option>
    </select>
   </label>
   <button id="fetch-news">Fetch headlines now</button>
-  <label>
-   <input id="auto-news" type="checkbox" style="width:auto">
-   Enable automatic news (refresh every 5 minutes)
-  </label>
-  <p>
-   When enabled and Bluetooth is connected, numbered news items are sent
-   to the ESP32. Keep this page open and your phone online.
-   Disconnect turns automatic news off; reconnect does not enable it.
-  </p>
+  <label><input id="auto-news" type="checkbox" style="width:auto"> Enable automatic news (refresh every 5 minutes)</label>
+  <p>When enabled and Bluetooth is connected, numbered news items are sent to the ESP32. Keep this page open and your phone online. Disconnect turns automatic news off; reconnect does not enable it.</p>
   <p id="news-status" role="status">Automatic news off.</p>
   <div id="headlines"></div>
  </section>
@@ -458,9 +299,7 @@ button.tap-feedback{
  <section>
   <h2>GRAPH</h2>
   <div class="dashboard">
-   <div class="readings">
-    Graph unavailable — verified measurements are required.
-   </div>
+   <div class="readings">Graph unavailable — verified measurements are required.</div>
    <div>
     <p>Highest: Unavailable</p>
     <p>Lowest: Unavailable</p>
@@ -473,21 +312,9 @@ button.tap-feedback{
 <div id="development-page" class="page" hidden>
  <section>
   <h2>Settings &amp; safety</h2>
-  <label>
-   <input type="checkbox" id="tap-sound" checked style="width:auto">
-   Phone tap sound
-  </label>
-  <p>
-   Connection and automatic news must be enabled deliberately after
-   disconnection. No voltage or power-switching command is available
-   in this edition.
-  </p>
-  <p>
-   <strong>Real output ON / Start: locked.</strong>
-   Independent protection, physical Stop, safe startup and calibrated
-   sensing must be verified first.
-   Browser Stop is not an emergency-stop circuit.
-  </p>
+  <label><input type="checkbox" id="tap-sound" checked style="width:auto"> Phone tap sound</label>
+  <p>Connection and automatic news must be enabled deliberately after disconnection. No voltage or power-switching command is available in this edition.</p>
+  <p><strong>Real output ON / Start: locked.</strong> Independent protection, physical Stop, safe startup and calibrated sensing must be verified first. Browser Stop is not an emergency-stop circuit.</p>
   <p>Sensor readings, maximum current, energy and graphs: Unavailable.</p>
  </section>
 </div>
@@ -495,20 +322,14 @@ button.tap-feedback{
 <div id="calculator-page" class="page" hidden>
  <section>
   <h2>Power &amp; energy calculator</h2>
-  <p>
-   Estimates from numbers you enter—not sensor readings or safe
-   operating limits.
-  </p>
-  <label>
-   Voltage (V)
+  <p>Estimates from numbers you enter—not sensor readings or safe operating limits.</p>
+  <label>Voltage (V)
    <input id="calc-v" type="number" min="0" step="any" value="5">
   </label>
-  <label>
-   Current (A)
+  <label>Current (A)
    <input id="calc-a" type="number" min="0" step="any" value="0.1">
   </label>
-  <label>
-   Time (minutes)
+  <label>Time (minutes)
    <input id="calc-t" type="number" min="0" step="any" value="10">
   </label>
   <button id="calculate">Calculate estimate</button>
@@ -521,21 +342,10 @@ button.tap-feedback{
  <p>Aaron Joseph Sunny<br>Founder, Aaron Joseph electronics</p>
  <button data-page="welcome-page">Home</button>
  <button data-page="supply-page">Power supply</button>
- <button id="global-stop" class="stop" data-command disabled>
-  Stop demo
- </button>
+ <button id="global-stop" class="stop" data-command disabled>Stop demo</button>
 </footer>
-
-<p>
- <small>
-  Use Chrome on Android, Bluetooth enabled, and an HTTPS address.
-  iPhone Safari is not supported by this page.
-  Disconnection stops the firmware demo; reconnecting never starts it.
-  This is not an emergency-stop circuit.
- </small>
-</p>
+<p><small>Use Chrome on Android, Bluetooth enabled, and an HTTPS address. iPhone Safari is not supported by this page. Disconnection stops the firmware demo; reconnecting never starts it. This is not an emergency-stop circuit.</small></p>
 <p class="schematik-credit">Built by Schematik</p>
-
 </main>
 
 <script>
@@ -544,7 +354,6 @@ button.tap-feedback{
 const SERVICE='6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e';
 const TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
-
 const $=id=>document.getElementById(id);
 
 let tapAudio;
@@ -553,7 +362,6 @@ const tapTimers=new WeakMap();
 document.addEventListener('click',event=>{
  const button=event.target.closest('button');
  if(!button||button.disabled)return;
-
  clearTimeout(tapTimers.get(button));
  button.classList.add('tap-feedback');
  tapTimers.set(button,setTimeout(()=>{
@@ -569,13 +377,11 @@ document.addEventListener('click',event=>{
   tapAudio.resume().then(()=>{
    const oscillator=tapAudio.createOscillator();
    const gain=tapAudio.createGain();
-
    oscillator.frequency.value=880;
    gain.gain.setValueAtTime(0.08,tapAudio.currentTime);
    gain.gain.exponentialRampToValueAtTime(
     0.001,tapAudio.currentTime+0.09
    );
-
    oscillator.connect(gain);
    gain.connect(tapAudio.destination);
    oscillator.start();
@@ -604,27 +410,24 @@ document.querySelectorAll('[data-page]').forEach(b=>{
 
 let device,rx,tx,buffer='',busy=false,poll;
 let previewed=false,connecting=false;
-
 const encoder=new TextEncoder();
 const decoder=new TextDecoder();
 
 function log(text){
  $('log').textContent=(
-  $('log').textContent+'\n'+new Date().toLocaleTimeString()+' '+text
+  $('log').textContent+'\n'+
+  new Date().toLocaleTimeString()+' '+text
  ).slice(-8000);
 }
 
 function controls(){
  const practice=$('practice').checked;
  const ready=!!rx||practice;
-
  $('output-on').disabled=!practice;
  $('output-off').disabled=!practice;
-
  document.querySelectorAll('[data-command]').forEach(b=>{
   b.disabled=!ready;
  });
-
  $('start').disabled=!ready||!previewed;
  $('disconnect').disabled=!device?.gatt?.connected;
  $('connect').disabled=connecting||!!rx;
@@ -633,31 +436,25 @@ function controls(){
 function disconnected(){
  clearInterval(poll);
  disableAutoNews();
-
  queue.splice(0).forEach(job=>{
   job.reject(Error('Disconnected'));
  });
-
  rx=null;
  tx=null;
  buffer='';
  previewed=false;
-
  $('connection').classList.remove('connected');
  $('connection').textContent=
   'Disconnected — demo stops; no automatic restart';
-
  controls();
 }
 
 function receive(event){
  buffer+=decoder.decode(event.target.value,{stream:true});
  let index;
-
  while((index=buffer.indexOf('\n'))>=0){
   const line=buffer.slice(0,index).trim();
   buffer=buffer.slice(index+1);
-
   log('ESP32: '+line);
 
   if(line.startsWith('DEMO PREVIEW:')){
@@ -665,18 +462,15 @@ function receive(event){
    previewed=true;
    controls();
   }
-
   if(line.startsWith('DEMO ONLY;')){
    $('status').textContent=line;
   }
-
   if(line.startsWith('ERROR:')){
    $('status').textContent=line;
    previewed=false;
    controls();
   }
  }
-
  if(buffer.length>4096)buffer='';
 }
 
@@ -685,25 +479,19 @@ const queue=[];
 async function drain(){
  if(busy)return;
  busy=true;
-
  try{
   while(queue.length){
    const job=queue.shift();
    const characteristic=rx;
-
    try{
     if(!characteristic)throw Error('Connect first.');
-
     const bytes=encoder.encode(job.command+'\n');
-
     for(let i=0;i<bytes.length;i+=20){
      if(rx!==characteristic)throw Error('Disconnected');
-
      await characteristic.writeValueWithResponse(
       bytes.slice(i,i+20)
      );
     }
-
     log('Sent: '+job.command);
     job.resolve();
    }catch(e){
@@ -718,7 +506,6 @@ async function drain(){
 function send(command){
  if($('practice').checked){
   log('PRACTICE ONLY (not sent): '+command);
-
   if(command==='EXP:PREVIEW'){
    previewed=true;
    $('routine').textContent=
@@ -728,11 +515,9 @@ function send(command){
     ' cycles. No device control.';
    controls();
   }
-
   $('practice-status').textContent=
    'Practice only — '+command+
    ' selected. No power switched; no measurements generated.';
-
   return Promise.resolve();
  }
 
@@ -740,7 +525,6 @@ function send(command){
 
  return new Promise((resolve,reject)=>{
   const job={command,resolve,reject};
-
   if(command==='STOP'){
    queue.splice(0).forEach(j=>{
     j.reject(Error('Cancelled by Stop'));
@@ -749,7 +533,6 @@ function send(command){
   }else{
    queue.push(job);
   }
-
   drain();
  });
 }
@@ -767,10 +550,8 @@ $('connect').onclick=async()=>{
   log('Turn practice mode off before connecting.');
   return;
  }
-
  connecting=true;
  controls();
-
  try{
   if(!window.isSecureContext||!navigator.bluetooth){
    throw Error(
@@ -781,7 +562,6 @@ $('connect').onclick=async()=>{
   device=await navigator.bluetooth.requestDevice({
    filters:[{services:[SERVICE]}]
   });
-
   device.addEventListener(
    'gattserverdisconnected',disconnected
   );
@@ -789,11 +569,9 @@ $('connect').onclick=async()=>{
   const server=await device.gatt.connect();
   const service=await server.getPrimaryService(SERVICE);
   const writable=await service.getCharacteristic(RX);
-
   tx=await service.getCharacteristic(TX);
   tx.addEventListener('characteristicvaluechanged',receive);
   await tx.startNotifications();
-
   rx=writable;
 
   $('connection').classList.add('connected');
@@ -801,7 +579,6 @@ $('connect').onclick=async()=>{
    '● Connected: '+(device.name||'ESP32');
 
   await action('STATUS');
-
   poll=setInterval(()=>{
    if(rx&&!busy&&!queue.length)action('STATUS');
   },3000);
@@ -815,9 +592,7 @@ $('connect').onclick=async()=>{
  }
 };
 
-$('disconnect').onclick=()=>{
- device?.gatt.disconnect();
-};
+$('disconnect').onclick=()=>device?.gatt.disconnect();
 
 $('save').onclick=()=>{
  const factor=Number($('timeunit').value);
@@ -837,10 +612,9 @@ $('save').onclick=()=>{
   );
   return;
  }
-
  previewed=false;
  controls();
- action('EXP:SAVE:'+[on,off,cycles].join(','));
+ action('EXP:SAVE:'+ [on,off,cycles].join(','));
 };
 
 $('preview').onclick=()=>action('EXP:PREVIEW');
@@ -890,7 +664,6 @@ $('test').onclick=()=>{
 
 $('sendnews').onclick=()=>{
  const text=$('news').value;
-
  if(/^[\x20-\x7e]{1,600}$/.test(text)){
   action('NEWS:'+text);
  }else{
@@ -914,16 +687,13 @@ function disableAutoNews(){
 async function getJSON(path){
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),15000);
-
  try{
-  const url=path.startsWith('https://')
-   ?path
-   :'https://hacker-news.firebaseio.com/v0/'+path+'.json';
-
-  const response=await fetch(url,{
-   signal:controller.signal
-  });
-
+  const response=await fetch(
+   path.startsWith('https://')
+    ?path
+    :'https://hacker-news.firebaseio.com/v0/'+path+'.json',
+   {signal:controller.signal}
+  );
   if(!response.ok)throw Error('News service unavailable');
   return await response.json();
  }finally{
@@ -933,7 +703,6 @@ async function getJSON(path){
 
 function plainTitle(title){
  const doc=new DOMParser().parseFromString(title,'text/html');
-
  return (doc.body.textContent||'')
   .normalize('NFKD')
   .replace(/[\u0300-\u036f]/g,'')
@@ -944,10 +713,8 @@ function plainTitle(title){
 
 async function fetchNews(){
  if(newsFetching)return;
-
  newsFetching=true;
  const generation=newsGeneration;
-
  $('fetch-news').disabled=true;
  $('news-status').textContent='Fetching selected news source...';
 
@@ -975,11 +742,9 @@ async function fetchNews(){
    }));
   }else{
    const ids=await getJSON('topstories');
-
    if(!Array.isArray(ids)){
     throw Error('Invalid news response');
    }
-
    items=await Promise.all(
     ids.slice(0,10).map(id=>getJSON('item/'+id))
    );
@@ -988,17 +753,13 @@ async function fetchNews(){
   if(generation!==newsGeneration)return;
 
   const stories=items.filter(i=>
-   i&&
-   i.type==='story'&&
-   !i.dead&&
-   !i.deleted&&
+   i&&i.type==='story'&&!i.dead&&!i.deleted&&
    typeof i.title==='string'
   ).slice(0,3);
 
   if(!stories.length)throw Error('No headlines available');
 
   $('headlines').replaceChildren();
-
   const list=document.createElement('ol');
   const messages=[];
 
@@ -1006,11 +767,9 @@ async function fetchNews(){
    const title=plainTitle(item.title);
    const li=document.createElement('li');
    const a=document.createElement('a');
-
    a.textContent=title;
 
    let source=item.bbc?'BBC News':'Hacker News';
-
    try{
     if(item.url&&!item.bbc){
      source=new URL(item.url).hostname;
@@ -1020,40 +779,32 @@ async function fetchNews(){
    a.href=item.bbc
     ?'https://www.bbc.com/news'
     :'https://news.ycombinator.com/item?id='+item.id;
-
    a.target='_blank';
    a.rel='noopener noreferrer';
 
    const detail=typeof item.text==='string'
-    ?plainTitle(item.text)
-    :'';
-
+    ?plainTitle(item.text):'';
    const p=document.createElement('p');
-
    p.textContent=detail
     ?detail.slice(0,700)
     :'Article summary unavailable from this feed. '+
      'Open the article to read the full report.';
 
    const meta=document.createElement('p');
-
    const date=Number.isFinite(item.time)
     ?new Date(item.time*1000).toLocaleString()
     :'Date unavailable';
 
    meta.textContent=
     'Source: '+source+' · Posted: '+date+
-    (item.bbc
-     ?''
-     :' · '+(item.score||0)+' points · '+
-      (item.descendants||0)+' comments on Hacker News');
+    (item.bbc?'':' · '+(item.score||0)+' points · '+
+     (item.descendants||0)+' comments on Hacker News');
 
    li.append(a,p,meta);
 
    if(item.url){
     try{
      const url=new URL(item.url);
-
      if(['https:','http:'].includes(url.protocol)){
       const link=document.createElement('a');
       link.href=url.href;
@@ -1066,7 +817,6 @@ async function fetchNews(){
    }
 
    list.append(li);
-
    messages.push(
     (index+1)+'. '+title.slice(0,95)+' - '+
     (detail?detail.slice(0,65):'Summary unavailable.')+
@@ -1077,7 +827,6 @@ async function fetchNews(){
   $('headlines').append(list);
 
   const text=messages.map(t=>t.replace(/\|/g,'/')).join(' | ');
-
   if($('auto-news').checked&&rx&&text!==lastNews){
    await send('NEWS:'+text);
    lastNews=text;
@@ -1088,7 +837,6 @@ async function fetchNews(){
    ($('auto-news').checked
     ?'Automatic news on.'
     :'Automatic sending off.');
-
  }catch(e){
   $('news-status').textContent=
    'News failed: '+e.message+
@@ -1113,7 +861,6 @@ $('auto-news').onchange=()=>{
  clearInterval(newsTimer);
  newsGeneration++;
  lastNews='';
-
  if($('auto-news').checked){
   $('news-status').textContent=
    'Automatic news on; fetching shortly.';
@@ -1130,11 +877,9 @@ try{
  const stored=JSON.parse(
   localStorage.getItem('aje-routines')||'[]'
  );
-
  if(Array.isArray(stored)){
   savedRoutines=stored.filter(r=>
-   r&&
-   typeof r.name==='string'&&
+   r&&typeof r.name==='string'&&
    [r.on,r.off,r.cycles,r.unit].every(v=>
     Number.isFinite(Number(v))
    )
@@ -1149,14 +894,12 @@ try{
 function refreshSaved(){
  const select=$('saved-routines');
  select.replaceChildren();
-
  savedRoutines.forEach((r,i)=>{
   const o=document.createElement('option');
   o.value=i;
   o.textContent=r.name;
   select.append(o);
  });
-
  if(!savedRoutines.length){
   const o=document.createElement('option');
   o.value='';
@@ -1168,28 +911,23 @@ function refreshSaved(){
 function persistRoutines(){
  try{
   localStorage.setItem(
-   'aje-routines',
-   JSON.stringify(savedRoutines)
+   'aje-routines',JSON.stringify(savedRoutines)
   );
-
   $('local-note').textContent=
    'Saved on this browser only. No command sent.';
  }catch(e){
   $('local-note').textContent=
    'Storage blocked: kept only while this page remains open.';
  }
-
  refreshSaved();
 }
 
 $('store-local').onclick=()=>{
  const name=$('routine-name').value.trim();
-
  if(!name){
   $('local-note').textContent='Enter a routine name.';
   return;
  }
-
  const r={
   name,
   on:$('on').value,
@@ -1197,9 +935,7 @@ $('store-local').onclick=()=>{
   cycles:$('cycles').value,
   unit:$('timeunit').value
  };
-
  const i=savedRoutines.findIndex(x=>x.name===name);
-
  if(i>=0){
   savedRoutines[i]=r;
  }else if(savedRoutines.length<30){
@@ -1209,44 +945,32 @@ $('store-local').onclick=()=>{
    'Maximum 30 routines. Delete one first.';
   return;
  }
-
  persistRoutines();
 };
 
 $('load-local').onclick=()=>{
- const r=savedRoutines[
-  Number($('saved-routines').value)
- ];
-
+ const r=savedRoutines[Number($('saved-routines').value)];
  if(!r)return;
-
  $('routine-name').value=r.name;
  $('on').value=r.on;
  $('off').value=r.off;
  $('cycles').value=r.cycles;
  $('timeunit').value=r.unit;
-
  previewed=false;
  controls();
-
  $('local-note').textContent=
   'Loaded only. Send to ESP32, then Preview before Start.';
 };
 
 $('delete-local').onclick=()=>{
  if($('saved-routines').value==='')return;
-
- savedRoutines.splice(
-  Number($('saved-routines').value),1
- );
-
+ savedRoutines.splice(Number($('saved-routines').value),1);
  persistRoutines();
 };
 
 $('calculate').onclick=()=>{
  const ids=['calc-v','calc-a','calc-t'];
  const values=ids.map(id=>Number($(id).value));
-
  if(
   ids.some(id=>$(id).value.trim()==='')||
   values.some(v=>!Number.isFinite(v)||v<0)
@@ -1255,38 +979,30 @@ $('calculate').onclick=()=>{
    'Enter three valid non-negative numbers.';
   return;
  }
-
  const [v,a,t]=values;
  const w=v*a;
  const wh=w*t/60;
-
  if(!Number.isFinite(w)||!Number.isFinite(wh)){
   $('calc-result').textContent='Values too large.';
   return;
  }
-
  $('calc-result').textContent=
-  'Calculated estimate: '+w.toFixed(3)+
-  ' W · '+wh.toFixed(3)+' Wh. Not measured.';
+  'Calculated estimate: '+w.toFixed(3)+' W · '+
+  wh.toFixed(3)+' Wh. Not measured.';
 };
 
 $('practice').onchange=()=>{
  if(device?.gatt?.connected)device.gatt.disconnect();
-
  previewed=false;
  $('routine').textContent='Preview again before starting.';
-
  $('practice-status').textContent=$('practice').checked
   ?'PRACTICE ONLY — buttons do not send commands or switch power.'
   :'Practice off. Connect and preview again; '+
    'nothing restarts automatically.';
-
  controls();
 };
 
-$('output-on').onclick=()=>{
- action('PRACTICE OUTPUT ON');
-};
+$('output-on').onclick=()=>action('PRACTICE OUTPUT ON');
 
 $('output-off').onclick=()=>{
  previewed=false;
@@ -1311,17 +1027,14 @@ $('download').onclick=()=>{
  const blob=new Blob([
   'Aaron Joseph electronics — DEMO ONLY\n'+
   new Date().toISOString()+'\n'+
-  $('status').textContent+'\n'+
-  $('log').textContent
+  $('status').textContent+'\n'+$('log').textContent
  ],{type:'text/plain'});
 
  const url=URL.createObjectURL(blob);
  const a=document.createElement('a');
-
  a.href=url;
  a.download='experiment-demo-report.txt';
  a.click();
-
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
